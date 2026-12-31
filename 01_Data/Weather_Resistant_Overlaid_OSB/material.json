@@ -1,0 +1,76 @@
+{
+	"material": "Weather-Resistant Overlaid Oriented Strand Board",
+	"alternate names": [
+		"weather-resistant overlaid OSB",
+		"overlaid OSB sheathing",
+		"ForceField sheathing",
+		"waterproof",
+		"osb",
+		"114_GP_ForceField_OSB",
+		"Forcefield_OSB"
+	],
+	"material_dir": "Weather_Resistant_Overlaid_OSB",
+	"parent material": "",
+	"component material": [],
+	"material category": [
+		"engineered wood",
+		"structural"
+	],
+	"image file": "Weather_Resistant_Overlaid_OSB.jpg",
+	"image 600x400 file": "Weather_Resistant_Overlaid_OSB600x400.jpg",
+	"video file": "",
+	"description": "This oriented strand board sheathing has a weather-resistant overlay bonded to the exterior face of the panel.",
+	"short desc": "OSB sheathing with a weather-resistant overlay.",
+	"source": "Samples cut from commercially-available OSB sheathing approximately 12 mm thick.",
+	"density": "585 kg/m<sup>3</sup> (estimated)",
+	"property scales": [
+		"milligram",
+		"bench scale"
+	],
+	"measured property": [
+	{
+		"test name": "thermal conductivity",
+		"test description": "",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Unconditioned",
+				"graph": "HFM/Weather_Resistant_Overlaid_OSB_HFM_Wet_conductivity.html",
+				"table": "HFM/Weather_Resistant_Overlaid_OSB_HFM_Wet_conductivity.html"
+			},
+			{
+				"display name": "Dried",
+				"graph": "HFM/Weather_Resistant_Overlaid_OSB_HFM_Dry_conductivity.html",
+				"table": "HFM/Weather_Resistant_Overlaid_OSB_HFM_Dry_conductivity.html"
+			}
+		]
+	},
+	{
+		"test name": "mass loss rate",
+		"test description": "Initial-mass-normalized mass loss rate [1/s] was measured in the simultaneous thermal analyzer experiments at three heating rates: 3 K/min, 10 K/min, and 30 K/min.",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Simultaneous Thermal Analyzer",
+				"graph": "STA/N2/Weather_Resistant_Overlaid_OSB_STA_MLR.html"
+			}		]
+	}],
+	"derived property": [
+	{
+		"test name": "apparent specific heat capacity",
+		"test description": "",
+		"display name": "",
+		"graph": "STA/N2/Weather_Resistant_Overlaid_OSB_STA_Cp_10K_min.html"
+	},
+	{
+		"test name": "temperature at onset of decomposition",
+		"test description": "",
+		"display name": "",
+		"table": "STA/Weather_Resistant_Overlaid_OSB_STA_Decomposition_Onset_Temp_Table.html"
+	},
+	{
+		"test name": "emissivity",
+		"test description": "",
+		"display name": "",
+		"table": "FTIR/IS/Weather_Resistant_Overlaid_OSB_Emissivity.html",
+		"graph": "FTIR/IS/Weather_Resistant_Overlaid_OSB_Emissivity.html"
+	}]
+}
