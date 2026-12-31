@@ -1,0 +1,59 @@
+#material,White_pine_char_900
+#sample_name,WP_Para_Char_R3_S1
+#identity,WP_Para_Char_R3
+#replicate,5
+#test_datetime,2026-04-28 13:39:16
+#database,Materials_Database.mdb
+#layer_materials,White pine char (900)
+#layer_thicknesses_mm,1.975
+#orientation,Parallel
+#operator,Luqing
+#instrument,LFA46700B-1067-L
+#coating,Graphite
+#sample_notes,White_Pine_Para_R3_S1
+#match_notes,Runsheet diameter differs from MDB by >0.01 mm
+#runsheet_row,428
+#runsheet_material,WP_Para_Char_R3
+#runsheet_sample,1
+#runsheet_operator,Luqing
+#mass_mg,31.14
+#diameter_mm,9.34
+#thickness_mm,1.975
+#density_kg_m3,230.1271581846534
+#runsheet_notes,"Test date: Apirl 28,2026 | made in the DIL"
+#specimen_basis,single layer
+#mdb_diameter_mm,10.0
+#mdb_layer_densities_g_cm3,0.25
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman)
+#model_application,finite pulse; linear preflash baseline; face and rim losses
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2."
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.
+#sta_used,no
+#dil_used,no
+#sta_source,
+#expansion_source,LFA reference thickness
+#shots,60
+#shots_used,60
+#shots_review,60
+#shots_excluded,0
+#shots_rejected,0
+#shots_failed,0
+#shots_multilayer,0
+#temperature_rows,15
+##
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25.0,0.7511692491905,0.017910293820276018,0.005932175238840854,0.07552020242465
+50.0,0.81765580727575,0.015158692736698386,0.004318359041003732,0.049583670638624996
+75.0,0.7955699390455,0.005567895969439368,0.0034520314388735572,0.041549115776275
+100.0,0.7821216185305,0.003492095797499675,0.003118717378013792,0.038186344837175
+150.0,0.76721740092875,0.0036117667693509074,0.0028332769130203815,0.035856032079174996
+200.0,0.76631404863875,0.0013410588097637344,0.0027915006582156037,0.036071988777425
+250.0,0.7684875802885001,0.0013073041188699196,0.0027363794906916364,0.0357986266702
+300.0,0.7751502483270001,0.00300032617343082,0.0027475412560682803,0.036094464772575004
+350.0,0.78541946491375,0.0014897810776554675,0.0028104671883697843,0.036837974417275
+400.0,0.79911167903725,0.0021708313288575877,0.002917646952031497,0.03788549770555
+500.0,0.834961047015,0.004498957926312512,0.003245602586631224,0.040857029932775
+600.0,0.87911598234375,0.004689809483638112,0.0035722495100303335,0.0427942765001
+700.0,0.93876951860275,0.0062882561498176625,0.004163016286021047,0.046469076721725
+800.0,1.0536111958,0.004231083792275058,0.005303630304498967,0.051709391198725
+900.0,1.2808538818825,0.035175379613052137,0.007092043516290595,0.05453714723955

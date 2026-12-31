@@ -1,0 +1,22 @@
+LABORATORY,FSRI 
+TEST IDENT,White_Pine_P_HF25_R3
+OPERATOR,Marino
+MATERIAL,White_Pine_Parallel_Grain
+ORIENTATION,Horizontal
+HEAT FLUX,25
+SURF AREA,0.009999999776482582
+C FACTOR,0.04045066609978676
+SPEC HOLDER DIFF,-566
+SPECIMEN MASS,103.0999984741211
+SCAN TIME,0.25
+O2 DELAY TIME,9
+CO DELAY TIME,8
+CO2 DELAY TIME,7
+FLOW FACTOR,1
+SCAN COUNT,7764
+TIME TO IGN,135.25
+END OF TEST SCAN,7284
+END OF TEST TIME,1821
+TEST STATUS,1
+PRE TEST CMT,Dimensions: 100.20 x 100.13 x 26.27 mm; with tie wires
+POST TEST CMT,"Sample charred, fractured, embrittled, and warped. Sample's surface was not uniform/flat after test. Sample exhibited whispy translucent violet/orange flames that danced across its surface. (View test video ~9 mins)"

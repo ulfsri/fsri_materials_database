@@ -1,0 +1,54 @@
+#material,White_Pine,,,
+#sample_name,White_Pine_R6_Perpendicular_S2,,,
+#identity,White_Pine_R6,,,
+#replicate,12,,,
+#test_datetime,10/8/2025 15:06,,,
+#database,Materials_Database.mdb,,,
+#layer_materials,White Pine,,,
+#layer_thicknesses_mm,1.835,,,
+#orientation,Perpendicular,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,Runsheet diameter differs from MDB by >0.01 mm,,,
+#runsheet_row,211,,,
+#runsheet_material,White_Pine_R6,,,
+#runsheet_sample,2,,,
+#runsheet_operator,Luqing,,,
+#mass_mg,94.82,,,
+#diameter_mm,12.73,,,
+#thickness_mm,1.835,,,
+#density_kg_m3,405.9917361,,,
+#runsheet_notes,"Position D; | Test date: Oct 8,2025 | Same grain orientation as R1 & R2: normal;",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.7,,,
+#mdb_layer_densities_g_cm3,0.401,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,yes,,,
+#dil_used,yes,,,
+#sta_source,White_Pine,,,
+#expansion_source,DIL White_Pine: perpendicular,,,
+#shots,48,,,
+#shots_used,40,,,
+#shots_review,40,,,
+#shots_excluded,8,,,
+#shots_rejected,0,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,12,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.130194103,0.000365219,8.22E-05,0.007311296
+50,0.134121882,0.000462205,7.60E-05,0.0064886
+75,0.135231378,0.000316774,8.46E-05,0.007097684
+100,0.131114205,0.000312842,9.15E-05,0.007910029
+150,0.122135066,0.000417685,9.20E-05,0.008566154
+200,0.116269058,0.000683444,8.57E-05,0.008391362
+250,0.112529629,0.000368507,8.53E-05,0.008540559
+300,0.115755466,0.001118567,9.49E-05,0.008917686
+350,0.154799705,0.006867245,0.00014738,0.009836381
+400,0.274054347,0.001129972,0.000212615,0.008651083

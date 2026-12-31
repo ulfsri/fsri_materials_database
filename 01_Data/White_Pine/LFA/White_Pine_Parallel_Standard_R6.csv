@@ -1,0 +1,56 @@
+#material,White_Pine
+#sample_name,White_Pine_R3_Parallel_Grain_S2
+#identity,White_Pine_R3
+#replicate,6
+#test_datetime,2025-10-03 10:02:29
+#database,Materials_Database.mdb
+#layer_materials,White Pine
+#layer_thicknesses_mm,1.966
+#orientation,Parallel_Grain
+#operator,Luqing
+#instrument,LFA46700B-1067-L
+#coating,Graphite
+#sample_notes,
+#match_notes,Runsheet diameter differs from MDB by >0.01 mm
+#runsheet_row,205
+#runsheet_material,White_Pine_R3
+#runsheet_sample,2
+#runsheet_operator,Luqing
+#mass_mg,95.64
+#diameter_mm,12.73
+#thickness_mm,1.966
+#density_kg_m3,382.21644189935824
+#runsheet_notes,"Position D; | Test date: Oct 3,2025 | Grain orientation: parellel"
+#specimen_basis,single layer
+#mdb_diameter_mm,12.7
+#mdb_layer_densities_g_cm3,0.401
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman)
+#model_application,finite pulse; linear preflash baseline; face and rim losses
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2."
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.
+#sta_used,yes
+#dil_used,yes
+#sta_source,White_Pine
+#expansion_source,DIL White_Pine: parallel
+#shots,48
+#shots_used,47
+#shots_review,34
+#shots_excluded,1
+#shots_rejected,0
+#shots_failed,0
+#shots_multilayer,0
+#temperature_rows,12
+##
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25.0,0.4527831799335,0.0020508200591605715,0.00023003623977402543,0.0062066729678125
+50.0,0.479421386079,0.0036652058874594544,0.00031919357587528664,0.00803874328276
+75.0,0.443891735626,0.0017251109932752452,0.00025595355005595354,0.007029495801355
+100.0,0.41198698898075004,0.0005362957501377866,0.0001664003662978374,0.0049668259266375005
+150.0,0.36812601181349996,0.000767368865249662,9.599002645194921e-05,0.0031882135980174997
+200.0,0.342148903006,0.0009326380688853235,7.500915438995244e-05,0.002690436831185
+250.0,0.32346129261275003,0.0007690035912102578,6.090568927722157e-05,0.0023115332904825
+300.0,0.29984532963375,0.0008776413910687014,6.406358866976334e-05,0.002578357002105
+350.0,0.24243387347599998,0.003645037433090112,9.739133807395318e-05,0.0046663999250975
+400.0,0.19407146902650002,0.0017698504319635826,0.00018997591663595152,0.0102340539671225
+500.0,0.2571514205136667,0.0010332554194692678,0.00044875920768706396,0.015808886032066666
+600.0,0.3187076696745,0.0016354747589534678,0.0005517322353719304,0.01755588274295

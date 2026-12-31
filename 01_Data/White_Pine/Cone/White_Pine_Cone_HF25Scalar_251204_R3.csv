@@ -1,0 +1,22 @@
+LABORATORY,FSRI 
+TEST IDENT,White_Pine_HF25_R3
+OPERATOR,Marino
+MATERIAL,White_Pine
+ORIENTATION,Horizontal
+HEAT FLUX,25
+SURF AREA,0.009999999776482582
+C FACTOR,0.03953419625759125
+SPEC HOLDER DIFF,-566
+SPECIMEN MASS,89.94999694824219
+SCAN TIME,0.25
+O2 DELAY TIME,9
+CO DELAY TIME,8
+CO2 DELAY TIME,7
+FLOW FACTOR,1
+SCAN COUNT,9007
+TIME TO IGN,91.75
+END OF TEST SCAN,8527
+END OF TEST TIME,2131.75
+TEST STATUS,1
+PRE TEST CMT,Dimensions: 99.47 x 99.65 x 25.35 mm; with tie wires
+POST TEST CMT,"Fractures formed on sample in which escaping gases ignited from. Sample charred, fractured, embrittled, and warped. Sample's surface was not uniform/flat after test."
