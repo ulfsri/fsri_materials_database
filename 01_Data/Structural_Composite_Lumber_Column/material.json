@@ -1,0 +1,80 @@
+{
+	"material": "Structural Composite Lumber Column",
+	"alternate names": [
+		"SCL column",
+		"laminated wood column",
+		"engineered wood post",
+		"Versa-Lam column",
+		"131_Versa_Lam_Column",
+		"131_Versa-Lam_Column",
+		"131_Versa-131_Versa-Lam_Column",
+		"Versa-131_Versa-Lam_Column",
+		"LVL",
+		"laminated veneer",
+		"VersaLam_Column"
+	],
+	"material_dir": "Structural_Composite_Lumber_Column",
+	"parent material": "",
+	"component material": [],
+	"material category": [
+		"engineered wood",
+		"structural"
+	],
+	"image file": "Structural_Composite_Lumber_Column.jpg",
+	"image 600x400 file": "Structural_Composite_Lumber_Column600x400.jpg",
+	"video file": "",
+	"description": "Structural composite lumber column consists of thin layers of wood bonded together to form a load-bearing post.",
+	"short desc": "A structural column made from layers of bonded wood.",
+	"source": "Samples cut in different orientations from a commercially-available composite lumber column.",
+	"density": "630 kg/m<sup>3</sup> (estimated)",
+	"property scales": [
+		"milligram",
+		"bench scale"
+	],
+	"measured property": [
+	{
+		"test name": "thermal conductivity",
+		"test description": "",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Unconditioned",
+				"graph": "HFM/Structural_Composite_Lumber_Column_HFM_Wet_conductivity.html",
+				"table": "HFM/Structural_Composite_Lumber_Column_HFM_Wet_conductivity.html"
+			},
+			{
+				"display name": "Dried",
+				"graph": "HFM/Structural_Composite_Lumber_Column_HFM_Dry_conductivity.html",
+				"table": "HFM/Structural_Composite_Lumber_Column_HFM_Dry_conductivity.html"
+			}
+		]
+	},
+	{
+		"test name": "mass loss rate",
+		"test description": "Initial-mass-normalized mass loss rate [1/s] was measured in the simultaneous thermal analyzer experiments at three heating rates: 3 K/min, 10 K/min, and 30 K/min.",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Simultaneous Thermal Analyzer",
+				"graph": "STA/N2/Structural_Composite_Lumber_Column_STA_MLR.html"
+			}		]
+	}],
+	"derived property": [
+	{
+		"test name": "apparent specific heat capacity",
+		"test description": "",
+		"display name": "",
+		"graph": "STA/N2/Structural_Composite_Lumber_Column_STA_Cp_10K_min.html"
+	},
+	{
+		"test name": "temperature at onset of decomposition",
+		"test description": "",
+		"display name": "",
+		"table": "STA/Structural_Composite_Lumber_Column_STA_Decomposition_Onset_Temp_Table.html"
+	},
+	{
+		"test name": "emissivity",
+		"test description": "",
+		"display name": "",
+		"table": "FTIR/IS/Structural_Composite_Lumber_Column_Emissivity.html",
+		"graph": "FTIR/IS/Structural_Composite_Lumber_Column_Emissivity.html"
+	}]
+}
