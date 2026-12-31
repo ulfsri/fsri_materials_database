@@ -1,0 +1,53 @@
+#material,EcoSmart_Type_X_Core
+#sample_name,USG_EcoSmart_X_Core_R3_S1
+#identity,USG_EcoSmart_Type_X_Core_R3
+#replicate,5
+#test_datetime,2025-03-24 15:38:24
+#database,Materials_Database.mdb
+#layer_materials,EcoSmart_Type_X_Core
+#layer_thicknesses_mm,4.755
+#orientation,unspecified
+#operator,John
+#instrument,LFA46700B-1067-L
+#coating,Graphite
+#sample_notes,"USG_EcoSmart_Type_X, core only. Run 3, Sample 1."
+#match_notes,
+#runsheet_row,162
+#runsheet_material,USG_EcoSmart_Type_X_Core_R3
+#runsheet_sample,1
+#runsheet_operator,John
+#mass_mg,320.64
+#diameter_mm,12.612499999999999
+#thickness_mm,4.75525
+#density_kg_m3,539.6996118879495
+#runsheet_notes,"Position C. Sample 1 in March 24, 2025 notebook entry. | Test date: March 24, 2025"
+#specimen_basis,single layer
+#mdb_diameter_mm,12.61
+#mdb_layer_densities_g_cm3,0.565
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman)
+#model_application,finite pulse; linear preflash baseline; face and rim losses
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2."
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.
+#sta_used,yes
+#dil_used,yes
+#sta_source,EcoSmart_Type_X_Core
+#expansion_source,MDB DIL EcoSmart_X_DIL.csv
+#shots,27
+#shots_used,23
+#shots_review,23
+#shots_excluded,4
+#shots_rejected,0
+#shots_failed,0
+#shots_multilayer,0
+#temperature_rows,9
+##
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25.0,0.3128953577893333,0.004136844744965334,0.00035226381786188375,0.0111805522442
+50.0,0.2862202640536667,0.006755454828146924,0.00043227090218584844,0.014343718028933333
+75.0,0.26682220788033334,0.008200053564700462,0.00036100408582666376,0.012377166274806665
+100.0,0.2564375725346667,0.009112271839592326,0.0004194807088967996,0.01439226521179
+200.0,0.2618444205866667,0.008603091241116714,0.0011404252176799514,0.03980438255166666
+300.0,0.241308403216,0.0020752162226475774,0.0004874803514531149,0.015555552356433333
+400.0,0.25425044172033334,0.0036315903928909607,0.000507738203540344,0.013739236317966667
+500.0,0.284081961614,0.016320371495568343,0.0007997797407115521,0.015395118093399999
+600.0,,,,

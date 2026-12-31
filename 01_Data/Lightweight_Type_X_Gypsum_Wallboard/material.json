@@ -1,0 +1,49 @@
+{
+	"material": "Lightweight Type X Gypsum Wallboard",
+	"alternate names": [
+		"lightweight Type X drywall",
+		"lightweight Type X gypsum board",
+		"lightweight Type X plasterboard",
+		"USG_EcoSmart_Type_X",
+		"USG_EcoSmart_X",
+		"USG_Eco_TypeX",
+		"USG_X_Ecosmart"
+	],
+	"material_dir": "Lightweight_Type_X_Gypsum_Wallboard",
+	"parent material": "",
+	"component material": [
+		"Lightweight Type X Gypsum Wallboard - Gypsum Core"
+	],
+	"material category": [
+		"interior finish"
+	],
+	"image file": "Lightweight_Type_X_Gypsum_Wallboard.jpg",
+	"image 600x400 file": "Lightweight_Type_X_Gypsum_Wallboard600x400.jpg",
+	"video file": "",
+	"description": "Lightweight Type X gypsum wallboard is a reduced-weight gypsum panel used in fire-resistant interior wall and ceiling assemblies.",
+	"short desc": "A lightweight Type X gypsum panel for interior walls and ceilings.",
+	"source": "Samples cut from approximately 15.8 mm thick commercially-available gypsum board.",
+	"density": "590 kg/m<sup>3</sup> (estimated)",
+	"property scales": [
+		"bench scale"
+	],
+	"measured property": [
+	{
+		"test name": "thermal conductivity",
+		"test description": "",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Unconditioned",
+				"graph": "HFM/Lightweight_Type_X_Gypsum_Wallboard_HFM_Wet_conductivity.html",
+				"table": "HFM/Lightweight_Type_X_Gypsum_Wallboard_HFM_Wet_conductivity.html"
+			},
+			{
+				"display name": "Dried",
+				"graph": "HFM/Lightweight_Type_X_Gypsum_Wallboard_HFM_Dry_conductivity.html",
+				"table": "HFM/Lightweight_Type_X_Gypsum_Wallboard_HFM_Dry_conductivity.html"
+			}
+		]
+	}],
+	"derived property": [
+]
+}

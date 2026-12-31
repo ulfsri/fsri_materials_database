@@ -1,0 +1,53 @@
+#material,EcoSmart_Type_X_Core
+#sample_name,USG_EcoSmart_X_Core_R2_S1
+#identity,USG_EcoSmart_Type_X_Core_R2
+#replicate,3
+#test_datetime,2025-03-03 13:11:27
+#database,Materials_Database.mdb
+#layer_materials,EcoSmart_Type_X_Core
+#layer_thicknesses_mm,3.146
+#orientation,unspecified
+#operator,John
+#instrument,LFA46700B-1067-L
+#coating,Graphite
+#sample_notes,"USG_EcoSmart_Type_X, core only. Run 2, Sample 1."
+#match_notes,
+#runsheet_row,150
+#runsheet_material,USG_EcoSmart_Type_X_Core_R2
+#runsheet_sample,1
+#runsheet_operator,John
+#mass_mg,208.69
+#diameter_mm,12.605
+#thickness_mm,3.1455
+#density_kg_m3,531.6629150595711
+#runsheet_notes,"Position C. Sample 1 in February 27, 2025 notebook entry. | Test date: March 03, 2025"
+#specimen_basis,single layer
+#mdb_diameter_mm,12.61
+#mdb_layer_densities_g_cm3,0.565
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman)
+#model_application,finite pulse; linear preflash baseline; face and rim losses
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2."
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.
+#sta_used,yes
+#dil_used,yes
+#sta_source,EcoSmart_Type_X_Core
+#expansion_source,MDB DIL EcoSmart_X_DIL.csv
+#shots,27
+#shots_used,26
+#shots_review,26
+#shots_excluded,1
+#shots_rejected,0
+#shots_failed,0
+#shots_multilayer,0
+#temperature_rows,9
+##
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25.0,0.30099536071,0.0019109557749291835,0.00028303423165519897,0.00787233568248
+50.0,0.28110127448100003,0.0006041739472146524,0.0002310535136879944,0.008423967421336666
+75.0,0.26769354034133336,0.0005947089743711432,0.00024176467679618615,0.009222887522133334
+100.0,0.26185494319366664,0.012497454489483554,0.0002989228885337914,0.011517033564333333
+200.0,0.25521462816133333,0.0012430192086552506,0.0008931390087585871,0.032798015225466666
+300.0,0.23189022540133333,0.0012609698020436281,0.00047112753556660035,0.01685063895233333
+400.0,0.24329541978933333,0.0011297124782333118,0.0004964104097288014,0.015295092082633332
+500.0,0.29182732509066667,0.009227294161726416,0.0005699094408483403,0.015125398104966667
+600.0,0.2919950716233333,0.017851016882795067,0.005016884374425801,0.0693180578563
