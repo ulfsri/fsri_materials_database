@@ -1,0 +1,84 @@
+{
+	"material": "Douglas Fir",
+	"alternate names": [
+		"Douglas-fir",
+		"Douglas fir lumber",
+		"DF",
+		"Doug Fir",
+		"Fir",
+		"wood",
+		"lumber"
+	],
+	"material_dir": "Douglas_Fir",
+	"parent material": "",
+	"component material": [],
+	"material category": [
+		"structural",
+		"cellulosic materials"
+	],
+	"image file": "Douglas_Fir.jpg",
+	"image 600x400 file": "Douglas_Fir600x400.jpg",
+	"video file": "",
+	"description": "Douglas fir is a softwood commonly used for structural framing, beams and other load-bearing timber members.",
+	"short desc": "Douglas fir is a softwood used for framing and beams.",
+	"source": "Samples obtained in large lot from western United States.",
+	"density": "448 kg/m<sup>3</sup>",
+	"property scales": [
+		"milligram"
+	],
+	"measured property": [
+	{
+		"test name": "thermal diffusivity",
+		"test description": "",
+		"display name": "",
+		"graph": "LFA/Douglas_Fir_Thermal_Diffusivity.html",
+		"table": "LFA/Douglas_Fir_Thermal_Diffusivity.html"
+	},
+	{
+		"test name": "thermal expansion",
+		"test description": "",
+		"display name": "",
+		"nested tests": [
+			{
+				"display name": "Relative Length Change",
+				"graph": "DIL/Douglas_Fir_Relative_Length_Change.html",
+				"table": "DIL/Douglas_Fir_Relative_Length_Change.html"
+			}
+		]
+	},
+	{
+		"test name": "mass loss rate",
+		"test description": "Initial-mass-normalized mass loss rate [1/s] was measured in the simultaneous thermal analyzer experiments at three heating rates: 3 K/min, 10 K/min, and 30 K/min.",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Simultaneous Thermal Analyzer",
+				"graph": "STA/N2/Douglas_Fir_STA_MLR.html"
+			}		]
+	}],
+	"derived property": [
+	{
+		"test name": "density",
+		"test description": "",
+		"display name": "",
+		"graph": "Derived/Douglas_Fir_Density.html"
+	},
+	{
+		"test name": "thermal conductivity",
+		"test description": "",
+		"display name": "",
+		"graph": "Derived/Douglas_Fir_Thermal_Conductivity.html"
+	},
+	{
+		"test name": "temperature at onset of decomposition",
+		"test description": "",
+		"display name": "",
+		"table": "STA/Douglas_Fir_STA_Decomposition_Onset_Temp_Table.html"
+	},
+	{
+		"test name": "emissivity",
+		"test description": "",
+		"display name": "",
+		"table": "FTIR/IS/Douglas_Fir_Emissivity.html",
+		"graph": "FTIR/IS/Douglas_Fir_Emissivity.html"
+	}]
+}
