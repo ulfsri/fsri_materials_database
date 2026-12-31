@@ -1,0 +1,56 @@
+#material,Red_Pine,,,
+#sample_name,Red_Pine_R5_Parallel_Grain_S1,,,
+#identity,Red_Pine_R5,,,
+#replicate,9,,,
+#test_datetime,10/15/2025 14:40,,,
+#database,Materials_Database.mdb,,,
+#layer_materials,Red Pine,,,
+#layer_thicknesses_mm,1.849,,,
+#orientation,Parallel_Grain,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,,,,
+#runsheet_row,220,,,
+#runsheet_material,Red_Pine_R5,,,
+#runsheet_sample,1,,,
+#runsheet_operator,Luqing,,,
+#mass_mg,142.35,,,
+#diameter_mm,12.7,,,
+#thickness_mm,1.849,,,
+#density_kg_m3,607.7475784,,,
+#runsheet_notes,"Position C; | Test date: Oct 15,2025 | Parallel grain from RP specimen 2",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.7,,,
+#mdb_layer_densities_g_cm3,1.017,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,yes,,,
+#dil_used,no,,,
+#sta_source,Red_Pine,,,
+#expansion_source,LFA reference thickness,,,
+#shots,48,,,
+#shots_used,48,,,
+#shots_review,46,,,
+#shots_excluded,0,,,
+#shots_rejected,0,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,12,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.481998867,0.000614217,0.000279373,0.006948401
+50,0.515145604,0.000997025,0.000334525,0.007718215
+75,0.505534251,0.003699023,0.000336208,0.007919095
+100,0.472348242,0.000929943,0.000207962,0.005314773
+150,0.424870809,0.000815531,0.000151709,0.004329607
+200,0.388083309,0.000698345,0.000131347,0.00414105
+250,0.360662084,0.000478353,0.000118133,0.003995765
+300,0.339123291,0.000777455,8.91E-05,0.003217649
+350,0.292040217,0.008754971,0.000132266,0.005532717
+400,0.19854633,0.002315221,0.00038922,0.022496973
+500,0.284304773,0.003789264,0.000562676,0.021425287
+600,0.409974985,0.007758127,0.000825299,0.021763157

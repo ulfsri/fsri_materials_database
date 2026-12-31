@@ -1,0 +1,53 @@
+#material,Red_Pine,,,
+#sample_name,Red_Pine_R6_Parallel_Grain_S2,,,
+#identity,Red_Pine_R6,,,
+#replicate,12,,,
+#test_datetime,10/16/2025 9:58,,,
+#database,Materials_Database.mdb,,,
+#layer_materials,Red Pine,,,
+#layer_thicknesses_mm,1.967,,,
+#orientation,Parallel_Grain,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,Runsheet diameter differs from MDB by >0.01 mm,,,
+#runsheet_row,223,,,
+#runsheet_material,Red_Pine_R6,,,
+#runsheet_sample,2,,,
+#runsheet_operator,Luqing,,,
+#mass_mg,141.04,,,
+#diameter_mm,12.72,,,
+#thickness_mm,1.967,,,
+#density_kg_m3,564.2529462,,,
+#runsheet_notes,"Position D; | Test date: Oct 16,2025 | Parallel grain from RP specimen 2",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.7,,,
+#mdb_layer_densities_g_cm3,1.017,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,yes,,,
+#dil_used,no,,,
+#sta_source,Red_Pine,,,
+#expansion_source,LFA reference thickness,,,
+#shots,48,,,
+#shots_used,36,,,
+#shots_review,36,,,
+#shots_excluded,12,,,
+#shots_rejected,0,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,12,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.486686672,0.000707609,0.000372782,0.009225303
+50,0.521948274,0.003122489,0.000396436,0.009064538
+75,0.506302347,0.003464954,0.000417341,0.009889008
+100,0.470560877,0.001028388,0.00031324,0.008083154
+150,0.415635738,0.00035814,0.000211424,0.006202343
+200,0.381061223,0.000824836,0.000174707,0.005624419
+250,0.359133677,0.001253485,0.000117261,0.00398504
+300,0.337507764,0.000736802,0.000105504,0.003806393
+350,0.300568881,0.010564022,0.000244884,0.009758382

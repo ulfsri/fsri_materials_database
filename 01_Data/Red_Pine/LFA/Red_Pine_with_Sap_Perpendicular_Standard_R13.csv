@@ -1,0 +1,54 @@
+#material,Red_Pine,,,
+#sample_name,Red_Pine_R7_Normal_Grain_S1,,,
+#identity,Red_Pine_R7,,,
+#replicate,13,,,
+#test_datetime,10/17/2025 12:07,,,
+#database,Materials_Database.mdb,,,
+#layer_materials,Red Pine,,,
+#layer_thicknesses_mm,1.291,,,
+#orientation,Normal_Grain,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,contains  lots of adhesive,,,
+#match_notes,,,,
+#runsheet_row,224,,,
+#runsheet_material,Red_Pine_R7,,,
+#runsheet_sample,1,,,
+#runsheet_operator,Luqing,,,
+#mass_mg,178.58,,,
+#diameter_mm,12.58,,,
+#thickness_mm,1.291,,,
+#density_kg_m3,1112.89813,,,
+#runsheet_notes,"Position C; | Test date: Oct 17,2025 | Normal grain from RP specimen 4; contains more sap, testing out of curiosity",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.58,,,
+#mdb_layer_densities_g_cm3,1.017,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,yes,,,
+#dil_used,no,,,
+#sta_source,Red_Pine,,,
+#expansion_source,LFA reference thickness,,,
+#shots,48,,,
+#shots_used,42,,,
+#shots_review,42,,,
+#shots_excluded,6,,,
+#shots_rejected,0,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,12,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.171132275,0.000352264,0.000106629,0.006514162
+50,0.160326899,0.000116768,6.66E-05,0.005061638
+75,0.150097984,0.00042161,6.76E-05,0.005469564
+100,0.143615501,0.000684405,5.72E-05,0.004881607
+150,0.134358071,0.002829038,5.10E-05,0.004684763
+200,0.124309007,0.003921553,0.000145533,0.014020788
+300,0.140994615,0.004532124,0.000140005,0.010405669
+350,0.146951154,0.004204921,6.18E-05,0.005082149
+400,0.151148454,0.002316524,7.39E-05,0.005811004
+500,0.232673167,0.005013847,0.000482815,0.024040345

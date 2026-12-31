@@ -1,0 +1,56 @@
+#material,Red_Pine,,,
+#sample_name,Red_Pine_R7_Normal_Grain_S2,,,
+#identity,Red_Pine_R7,,,
+#replicate,14,,,
+#test_datetime,10/17/2025 12:07,,,
+#database,Materials_Database.mdb,,,
+#layer_materials,Red Pine,,,
+#layer_thicknesses_mm,1.478,,,
+#orientation,Normal_Grain,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,,,,
+#runsheet_row,225,,,
+#runsheet_material,Red_Pine_R7,,,
+#runsheet_sample,2,,,
+#runsheet_operator,Luqing,,,
+#mass_mg,96.67,,,
+#diameter_mm,12.62,,,
+#thickness_mm,1.478,,,
+#density_kg_m3,522.888022,,,
+#runsheet_notes,"Position D; | Test date: Oct 17,2025 | Normal grain from RP specimen 4;",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.62,,,
+#mdb_layer_densities_g_cm3,1.017,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,yes,,,
+#dil_used,no,,,
+#sta_source,Red_Pine,,,
+#expansion_source,LFA reference thickness,,,
+#shots,48,,,
+#shots_used,48,,,
+#shots_review,42,,,
+#shots_excluded,0,,,
+#shots_rejected,0,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,12,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.224941703,0.002957383,8.36E-05,0.004426134
+50,0.225151745,0.000257756,7.67E-05,0.004181171
+75,0.221719462,0.000239181,8.01E-05,0.004437005
+100,0.213610909,0.000118947,7.58E-05,0.004380963
+150,0.195579196,0.000157149,6.65E-05,0.004190562
+200,0.180614785,0.000444064,5.50E-05,0.003770105
+250,0.169976652,0.000710762,4.88E-05,0.003514651
+300,0.167319231,0.001750453,4.22E-05,0.003038001
+350,0.180864673,0.001630224,5.25E-05,0.003354122
+400,0.259473001,0.003379582,0.000153413,0.006464506
+500,0.376545954,0.001580586,0.000331719,0.009618448
+600,0.491560652,0.002836656,0.000576739,0.012844559
