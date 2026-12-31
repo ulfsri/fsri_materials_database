@@ -1,0 +1,50 @@
+#material,Red_Oak
+#sample_name,RO
+#identity,Red Oak
+#replicate,4
+#test_datetime,2023-12-20 12:27:45
+#database,Materials_Database.mdb
+#layer_materials,Red Oak
+#layer_thicknesses_mm,1.17
+#orientation,unspecified
+#operator,Grayson
+#instrument,LFA46700B-1067-L
+#coating,Graphite
+#sample_notes,Sample #1
+#match_notes,MDB remark conflicts with runsheet sample number; matched on thickness
+#runsheet_row,3
+#runsheet_material,Red Oak
+#runsheet_sample,2
+#runsheet_operator,Grayson
+#mass_mg,83.71
+#diameter_mm,12.642500000000002
+#thickness_mm,1.17
+#density_kg_m3,569.9485776847889
+#runsheet_notes,"Mass after coating: 85.55 mg, after test mass: 84.88 mg"
+#specimen_basis,single layer
+#mdb_diameter_mm,12.64
+#mdb_layer_densities_g_cm3,0.722
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman)
+#model_application,finite pulse; linear preflash baseline; face and rim losses
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2."
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.
+#sta_used,no
+#dil_used,yes
+#sta_source,
+#expansion_source,DIL Red_Oak: unspecified
+#shots,24
+#shots_used,24
+#shots_review,24
+#shots_excluded,0
+#shots_rejected,0
+#shots_failed,0
+#shots_multilayer,0
+#temperature_rows,6
+##
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25.0,0.22584535742175,0.012008166090940983,0.00027997216466793247,0.014217454440325
+50.0,0.21317381937274998,5.5542401976856984e-05,0.00023617147413994302,0.0136278764649
+75.0,0.207011151852,0.00020899349658623544,0.0002262245750053528,0.013484728193425
+100.0,0.20109717797725,0.00026956712850600094,0.0002187850844122583,0.013464092118824999
+125.0,0.19375402601625,0.0008810645103021289,0.0002108835009007774,0.013431402744875
+150.0,0.18873443167425,4.287674929813601e-05,0.00020561164767734968,0.013459753689575
