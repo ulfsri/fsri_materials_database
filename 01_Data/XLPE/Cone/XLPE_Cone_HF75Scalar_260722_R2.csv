@@ -1,0 +1,22 @@
+LABORATORY,FSRI 
+TEST IDENT,XLPE_HF75_R2
+OPERATOR,Marino
+MATERIAL,XLPE_Dushyant
+ORIENTATION,Horizontal
+HEAT FLUX,75
+SURF AREA,0.009999999776482582
+C FACTOR,0.039150793105363846
+SPEC HOLDER DIFF,-566
+SPECIMEN MASS,8.34000015258789
+SCAN TIME,0.25
+O2 DELAY TIME,9
+CO DELAY TIME,8
+CO2 DELAY TIME,7
+FLOW FACTOR,1
+SCAN COUNT,1389
+TIME TO IGN,1.5
+END OF TEST SCAN,909
+END OF TEST TIME,227.25
+TEST STATUS,1
+PRE TEST CMT,Dimensions: 99.33 x 99.76 x 9.74 mm; with frame and grid;
+POST TEST CMT,"Sample started pyrolyzing almost immediately upon exposure. During growth stage after 1st peak HRR, gases escaped through the bottom of the frame and ignited causing flaming combustion to occur outside of the frame and grid assembly for approximately 1 second. Sample softened, melted, and bubbled/boiled."

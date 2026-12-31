@@ -1,0 +1,22 @@
+LABORATORY,FSRI 
+TEST IDENT,XLPE_HF25_R1
+OPERATOR,Marino
+MATERIAL,XLPE_Dushyant
+ORIENTATION,Horizontal
+HEAT FLUX,25
+SURF AREA,0.009999999776482582
+C FACTOR,0.039150793105363846
+SPEC HOLDER DIFF,-566
+SPECIMEN MASS,8.399999618530273
+SCAN TIME,0.25
+O2 DELAY TIME,9
+CO DELAY TIME,8
+CO2 DELAY TIME,7
+FLOW FACTOR,1
+SCAN COUNT,2215
+TIME TO IGN,19
+END OF TEST SCAN,1735
+END OF TEST TIME,433.75
+TEST STATUS,1
+PRE TEST CMT,Dimensions: 99.29 x 99.59 x 9.77 mm; with frame and grid;
+POST TEST CMT,"Prior to sustained ignition, a few instances of momentary ignition occurred. Sample softened, melted, and bubbled/boiled. Test concluded when MLR dropped below 150 g/m^2 for 1 minute."
