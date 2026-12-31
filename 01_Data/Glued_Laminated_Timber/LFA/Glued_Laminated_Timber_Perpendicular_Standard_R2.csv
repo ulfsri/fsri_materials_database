@@ -1,0 +1,53 @@
+#material,147_AWC_Glu_Lam,,,
+#sample_name,147_AWC_Glu_Lam_Perp_R1_S2,,,
+#identity,147_AWC_Glu_Lam_Perp_R1,,,
+#replicate,2,,,
+#test_datetime,8/4/2026 12:18,,,
+#database,Material_database.mdb,,,
+#layer_materials,147_AWC_Glu_Lam,,,
+#layer_thicknesses_mm,2.464,,,
+#orientation,Perpendicular,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,binder line close to the edge of the sample,,,
+#match_notes,Runsheet diameter differs from MDB by >0.01 mm,,,
+#runsheet_row,447,,,
+#runsheet_material,147_AWC_Glu_Lam_Perp_R1,,,
+#runsheet_sample,,,,
+#runsheet_operator,,,,
+#mass_mg,216.72,,,
+#diameter_mm,12.89,,,
+#thickness_mm,2.464,,,
+#density_kg_m3,674.0041529,,,
+#runsheet_notes,"binder line close to the edge of the sample | Test date: Aug 4,2026",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.7,,,
+#mdb_layer_densities_g_cm3,0.683,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,partial,,,
+#dil_used,yes,,,
+#sta_source,147_AWC_Glu_Lam,,,
+#expansion_source,DIL 147_AWC_Glu_Lam: perpendicular,,,
+#shots,60,,,
+#shots_used,46,,,
+#shots_review,46,,,
+#shots_excluded,0,,,
+#shots_rejected,14,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,15,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.494393995,0.000607949,0.000524289,0.013002802
+50,0.530978263,0.001523155,0.00055136,0.012629191
+75,0.52389696,0.002363045,0.000542089,0.012625168
+100,0.489977424,0.000559543,0.000430814,0.010853139
+150,0.439693904,0.000116869,0.000355192,0.01008774
+200,0.40043676,0.000513622,0.000324685,0.010079618
+250,0.366178912,0.000475368,0.000257776,0.008792948
+300,0.330784112,0.007064961,0.000368615,0.013051955
+350,0.225910169,0.028081204,0.001859655,0.060083663

@@ -1,0 +1,52 @@
+#material,147_AWC_Glu_Lam,,,
+#sample_name,147_AWC_Glu_Lam_Perp_R3_S1,,,
+#identity,147_AWC_Glu_Lam_Perp_R3,,,
+#replicate,5,,,
+#test_datetime,8/6/2026 12:54,,,
+#database,Material_database.mdb,,,
+#layer_materials,147_AWC_Glu_Lam,,,
+#layer_thicknesses_mm,2.416,,,
+#orientation,Perpendicular,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,Runsheet diameter differs from MDB by >0.01 mm,,,
+#runsheet_row,450,,,
+#runsheet_material,147_AWC_Glu_Lam_Perp_R3,,,
+#runsheet_sample,,,,
+#runsheet_operator,,,,
+#mass_mg,202.09,,,
+#diameter_mm,12.78,,,
+#thickness_mm,2.416,,,
+#density_kg_m3,652.0731305,,,
+#runsheet_notes,"binder line close to the edge of the sample | Test date: Aug 6,2026",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.7,,,
+#mdb_layer_densities_g_cm3,0.683,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,partial,,,
+#dil_used,yes,,,
+#sta_source,147_AWC_Glu_Lam,,,
+#expansion_source,DIL 147_AWC_Glu_Lam: perpendicular,,,
+#shots,60,,,
+#shots_used,47,,,
+#shots_review,35,,,
+#shots_excluded,0,,,
+#shots_rejected,13,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,15,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.486566679,0.001606326,0.000290847,0.007352086
+50,0.562878772,0.005918983,0.00037333,0.008104285
+75,0.539878672,0.016053318,0.0002835,0.006475748
+100,0.481499452,0.002224975,0.000148607,0.003831341
+150,0.431776099,0.004769678,8.60E-05,0.002483148
+200,0.391571591,0.000958659,7.34E-05,0.002347476
+250,0.361462968,0.006190473,7.60E-05,0.002600155
+300,0.320453246,0.002565211,0.000142246,0.005026384
