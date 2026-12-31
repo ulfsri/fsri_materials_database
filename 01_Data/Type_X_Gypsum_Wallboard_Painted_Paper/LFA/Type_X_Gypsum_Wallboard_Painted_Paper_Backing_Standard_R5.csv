@@ -1,0 +1,59 @@
+#material,143_USG_TypeX_Paint_Backing_Paper
+#sample_name,143_USG_TypeX_Paint_BackingPaper_R3_S1
+#identity,143_USG_TypeX_Paint_BackingPaper_R3
+#replicate,5
+#test_datetime,2026-02-09 10:45:01
+#database,Materials_Database.mdb
+#layer_materials,143_USG_TypeX_Paint_Backing_Paper
+#layer_thicknesses_mm,3.201
+#orientation,unspecified
+#operator,Luqing
+#instrument,LFA46700B-1067-L
+#coating,Graphite
+#sample_notes,
+#match_notes,
+#runsheet_row,392
+#runsheet_material,143_USG_TypeX_Paint_Backing_Paper_R3
+#runsheet_sample,1
+#runsheet_operator,Luqing
+#mass_mg,327.4
+#diameter_mm,12.64
+#thickness_mm,3.201
+#density_kg_m3,815.0963937317869
+#runsheet_notes,"Test date: Feb 9,2026"
+#specimen_basis,single layer
+#mdb_diameter_mm,12.64
+#mdb_layer_densities_g_cm3,0.816
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman)
+#model_application,finite pulse; linear preflash baseline; face and rim losses
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2."
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.
+#sta_used,no
+#dil_used,no
+#sta_source,
+#expansion_source,LFA reference thickness
+#shots,60
+#shots_used,56
+#shots_review,56
+#shots_excluded,3
+#shots_rejected,0
+#shots_failed,1
+#shots_multilayer,0
+#temperature_rows,15
+##
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25.0,0.272101629044,0.0013083708536254812,0.0002286072038630349,0.010053453717685
+50.0,0.2533979039195,0.0026033775972145365,0.00013602599698533908,0.0064397086819775
+75.0,0.23891346924075,0.002549849732353043,9.479024864658704e-05,0.0047370994163225
+100.0,0.22911933959800002,0.004178066097619702,9.574490338492848e-05,0.0049004855937775
+150.0,0.29175974212975,0.0725192385556497,0.0006996284289078969,0.0225750657942
+200.0,0.201507307163,0.0005541113030443104,0.00022555674075737554,0.012554998549075
+250.0,0.18169263492675,0.001842326555033277,8.331276599716947e-05,0.004764833508777501
+300.0,0.17695449396825,0.0007301879450460183,0.00014147680360416729,0.007918534132875
+350.0,0.19006407482749998,0.0008454439232536478,9.286022684054016e-05,0.004571728201045
+400.0,0.19525989065375,0.002526970936131222,0.00010395193199980206,0.0047354174609925
+500.0,0.201484365333,0.005445199118554018,0.0002414196045553869,0.008158864555095
+600.0,0.22575173084625,0.03027919908619717,0.00042093739479643293,0.013988999224555
+700.0,0.23540351209025,0.007111594898785177,0.0003273053613083225,0.009942453762765001
+800.0,0.29596797596125,0.01667154053750459,0.0012479795010205282,0.026176979707574998
+900.0,,,,

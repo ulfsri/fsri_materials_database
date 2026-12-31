@@ -1,0 +1,64 @@
+{
+	"material": "Type X Gypsum Wallboard - Gypsum Core",
+	"alternate names": [
+		"143_USG_Type_X",
+		"143USG_TypeX_Core"
+	],
+	"material_dir": "Type_X_Gypsum_Wallboard_Gypsum_Core",
+	"parent material": "Type X Gypsum Wallboard",
+	"component material": [],
+	"material category": [
+		"interior finish"
+	],
+	"image file": "",
+	"image 600x400 file": "",
+	"video file": "",
+	"description": "The gypsum core of a Type X wallboard, tested separately from its paper facings.",
+	"short desc": "Gypsum core from Type X wallboard.",
+	"source": "Core specimens from USG Type X gypsum wallboard.",
+	"density": "",
+	"property scales": [
+		"milligram"
+	],
+	"measured property": [
+	{
+		"test name": "thermal expansion",
+		"test description": "",
+		"display name": "",
+		"nested tests": [
+			{
+				"display name": "Relative Length Change",
+				"graph": "DIL/Type_X_Gypsum_Wallboard_Gypsum_Core_Relative_Length_Change.html",
+				"table": "DIL/Type_X_Gypsum_Wallboard_Gypsum_Core_Relative_Length_Change.html"
+			}
+		]
+	},
+	{
+		"test name": "mass loss rate",
+		"test description": "Initial-mass-normalized mass loss rate [1/s] was measured in the simultaneous thermal analyzer experiments at three heating rates: 3 K/min, 10 K/min, and 30 K/min.",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Simultaneous Thermal Analyzer",
+				"graph": "STA/N2/Type_X_Gypsum_Wallboard_Gypsum_Core_STA_MLR.html"
+			}		]
+	}],
+	"derived property": [
+	{
+		"test name": "density",
+		"test description": "",
+		"display name": "",
+		"graph": "Derived/Type_X_Gypsum_Wallboard_Gypsum_Core_Density.html"
+	},
+	{
+		"test name": "apparent specific heat capacity",
+		"test description": "",
+		"display name": "",
+		"graph": "STA/N2/Type_X_Gypsum_Wallboard_Gypsum_Core_STA_Cp_10K_min.html"
+	},
+	{
+		"test name": "temperature at onset of decomposition",
+		"test description": "",
+		"display name": "",
+		"table": "STA/Type_X_Gypsum_Wallboard_Gypsum_Core_STA_Decomposition_Onset_Temp_Table.html"
+	}]
+}

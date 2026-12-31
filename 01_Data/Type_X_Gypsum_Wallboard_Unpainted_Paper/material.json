@@ -1,0 +1,61 @@
+{
+	"material": "Type X Gypsum Wallboard - Unpainted Paper",
+	"alternate names": [
+		"143_USG_TypeX_Backing_Paper",
+		"Type_X_Gypsum_Paper",
+		"USG_Type_X_Paper"
+	],
+	"material_dir": "Type_X_Gypsum_Wallboard_Unpainted_Paper",
+	"parent material": "Type X Gypsum Wallboard",
+	"component material": [],
+	"material category": [
+		"interior finish"
+	],
+	"image file": "",
+	"image 600x400 file": "",
+	"video file": "",
+	"description": "Unpainted paper facing from Type X gypsum wallboard.",
+	"short desc": "Unpainted paper from Type X wallboard.",
+	"source": "Backing paper from USG Type X wallboard. Density is the mean for four laser flash specimens with recorded densities.",
+	"density": "715 kg/m<sup>3</sup>",
+	"property scales": [
+		"milligram"
+	],
+	"measured property": [
+	{
+		"test name": "thermal diffusivity",
+		"test description": "",
+		"display name": "",
+		"graph": "LFA/Type_X_Gypsum_Wallboard_Unpainted_Paper_Thermal_Diffusivity.html",
+		"table": "LFA/Type_X_Gypsum_Wallboard_Unpainted_Paper_Thermal_Diffusivity.html"
+	},
+	{
+		"test name": "mass loss rate",
+		"test description": "Initial-mass-normalized mass loss rate [1/s] was measured in the simultaneous thermal analyzer experiments at three heating rates: 3 K/min, 10 K/min, and 30 K/min.",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Simultaneous Thermal Analyzer",
+				"graph": "STA/N2/Type_X_Gypsum_Wallboard_Unpainted_Paper_STA_MLR.html"
+			}		]
+	}],
+	"derived property": [
+	{
+		"test name": "apparent specific heat capacity",
+		"test description": "",
+		"display name": "",
+		"graph": "STA/N2/Type_X_Gypsum_Wallboard_Unpainted_Paper_STA_Cp_10K_min.html"
+	},
+	{
+		"test name": "temperature at onset of decomposition",
+		"test description": "",
+		"display name": "",
+		"table": "STA/Type_X_Gypsum_Wallboard_Unpainted_Paper_STA_Decomposition_Onset_Temp_Table.html"
+	},
+	{
+		"test name": "emissivity",
+		"test description": "",
+		"display name": "",
+		"table": "FTIR/IS/Type_X_Gypsum_Wallboard_Unpainted_Paper_Emissivity.html",
+		"graph": "FTIR/IS/Type_X_Gypsum_Wallboard_Unpainted_Paper_Emissivity.html"
+	}]
+}
