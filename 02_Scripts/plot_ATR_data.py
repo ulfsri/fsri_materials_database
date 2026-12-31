@@ -11,14 +11,16 @@
 # --------------- #
 # Import Packages #
 # --------------- #
+from incremental_plots import legacy_plots
+
+plots = legacy_plots(__file__, "ATR")
+
 import os
-import glob
 import numpy as np
 import pandas as pd
 import math
 import matplotlib.pyplot as plt
 from scipy.signal import savgol_filter
-import git
 
 label_size = 20
 tick_size = 18
@@ -40,8 +42,9 @@ def create_1plot_fig():
 def plot_mean_data(df):
     ax1.plot(df.index, df['mean'], color='k', ls='-', marker=None, lw=1.0, label = 'Mean Data')
     ax1.fill_between(df.index, df['mean'] - 2*df['std'], df['mean'] + 2*df['std'], alpha = 0.2)
-    y_max = max(df.loc[:,'mean']+2*df.loc[:,'std'])
-    y_min = min(df.loc[:,'mean']-2*df.loc[:,'std'])
+    spread = 2 * df['std'].fillna(0)
+    y_max = max(df['mean'] + spread)
+    y_min = min(df['mean'] - spread)
 
     x_max = max(df.index)
     x_min = min(df.index)
@@ -82,11 +85,7 @@ def format_and_save_plot(xlims, ylims, file_loc):
     empty_labels = ['']*len(xticks_list)
     ax3.set_xticklabels(empty_labels)
 
-    #Get github hash to display on graph
-    # git.refresh(path = 'C:/Users/23501/AppData/Local/Programs/Git/mingw64/bin/')
-    repo = git.Repo(search_parent_directories=True)
-    sha = repo.head.commit.hexsha
-    short_sha = repo.git.rev_parse(sha, short=True)
+    short_sha = plots.version
 
     ax1.text(1, 1,'Repository Version: ' + short_sha,
          horizontalalignment='right',
@@ -108,7 +107,8 @@ def format_and_save_plot(xlims, ylims, file_loc):
 data_dir = '../01_Data/'
 save_dir = '../03_Charts/'
 
-for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=str.lower):
+for job in plots.jobs:
+    d = job.material
     if os.path.isdir(f'{data_dir}{d}/FTIR/ATR'):
         data = pd.DataFrame()
         data_df = pd.DataFrame()
@@ -117,13 +117,11 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
         ylims = [0,0]
         xlims = [0,0]
         fig, ax1, x_min, x_max, y_min, y_max = create_1plot_fig()
-        for f in sorted(glob.iglob(f'{data_dir}{material}/FTIR/ATR/*.tst')):
+        for f in job.paths:
             temp_df = pd.read_csv(f, header = None) # index_col = 0
             temp_df.rename(columns = {0:'wavenumber', 1: 'signal'}, inplace=True)
             temp_df['wavelength'] = 10000000/temp_df.iloc[:,0] # wavelength in nm
             data = pd.concat([data, temp_df], axis = 1)
-        else:
-            continue
 
         data_df.loc[:,'mean'] = data.groupby(by=data.columns, axis=1).mean().loc[:,'signal']
         data_df.loc[:,'std'] = data.groupby(by=data.columns, axis=1).std().loc[:,'signal']
@@ -147,4 +145,5 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
         if not os.path.exists(plot_dir):
             os.makedirs(plot_dir)
 
-        format_and_save_plot(xlims, ylims, f'{plot_dir}{material}_ATR.pdf')
+        format_and_save_plot(xlims, ylims, job.output(f'{plot_dir}{material}_ATR.pdf'))
+        job.complete()

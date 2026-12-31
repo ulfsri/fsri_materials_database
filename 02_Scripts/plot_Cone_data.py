@@ -15,14 +15,16 @@
 # --------------- #
 # Import Packages #
 # --------------- #
+from incremental_plots import legacy_plots
+
+plots = legacy_plots(__file__, "Cone")
+
 import os
-import glob
 import numpy as np
 import pandas as pd
 import math
 import matplotlib.pyplot as plt
 from scipy.signal import savgol_filter
-import git
 
 # Define variables #
 data_dir = '../01_Data/'
@@ -127,11 +129,7 @@ def format_and_save_plot(xlims, ylims, inc, quantity, file_loc):
 	empty_labels = ['']*len(xticks_list)
 	ax3.set_xticklabels(empty_labels)
 
-	#Get github hash to display on graph
-	repo = git.Repo(search_parent_directories=True)
-	sha = repo.head.commit.hexsha
-	short_sha = repo.git.rev_parse(sha, short=True)
-	# short_sha = '*** need python git pkg ***'
+	short_sha = plots.version
 
 	ax1.text(1, 1,'Repository Version: ' + short_sha,
 		horizontalalignment='right',
@@ -151,7 +149,8 @@ def format_and_save_plot(xlims, ylims, inc, quantity, file_loc):
 	plt.savefig(file_loc)
 	plt.close()
 
-for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=str.lower):
+for job in plots.jobs:
+	d = job.material
 	df_dict = {}
 	material = d
 	output_df = pd.DataFrame()
@@ -168,8 +167,9 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
 			hf_list =  pd.read_csv(f'{data_dir}{d}/Cone/hf_list.csv') # for parsing hf outside of base set of ranges
 		else:
 			hf_list = hf_list_default
-		for f in sorted(glob.iglob(f'{data_dir}{d}/Cone/*.csv')):
-			if 'scan' in f.lower():
+		for path in job.paths:
+			if 'scan' in path.name.lower():
+				f = path.as_posix()
 				label_list = f.split('.csv')[0].split('_')
 				label = label_list[-3].split('Scan')[0] + '_' + label_list[-1]
 				data_temp_df = pd.read_csv(f, header = 0, skiprows = [1, 2, 3, 4], index_col = 'Names')
@@ -278,6 +278,8 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
 
 		for n in quant_list:
 			for m in hf_list:
+				if not any(m in key for key in df_dict):
+					continue
 				ylims = [0,0]
 				xlims = [0,0]
 				fig, ax1, x_min, x_max, y_min, y_max = create_1plot_fig()
@@ -304,13 +306,14 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
 				if not os.path.exists(plot_dir):
 					os.makedirs(plot_dir)
 
-				format_and_save_plot(xlims, ylims, inc, n, f'{plot_dir}{material}_Cone_{n}_{m}.pdf')
+				format_and_save_plot(xlims, ylims, inc, n, job.output(f'{plot_dir}{material}_Cone_{n}_{m}.pdf'))
 
 	else:
 		continue
 
 	output_df.sort_index(axis=1, inplace=True)
-	output_df.to_csv(f'{data_dir}{material}/Cone/{material}_Cone_Analysis_Data.csv', float_format='%.2f')
+	output_df.to_csv(job.output(f'{data_dir}{material}/Cone/{material}_Cone_Analysis_Data.csv'), float_format='%.2f')
 
 	notes_df.sort_index(axis=0, inplace=True)
-	notes_df.to_csv(f'{data_dir}{material}/Cone/{material}_Cone_Notes.csv', float_format='%.2f')
+	notes_df.to_csv(job.output(f'{data_dir}{material}/Cone/{material}_Cone_Notes.csv'), float_format='%.2f')
+	job.complete()

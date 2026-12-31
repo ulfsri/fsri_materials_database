@@ -4,26 +4,29 @@
 
 # ***************************** Usage Notes *************************** #
 # - Script outputs as a function of temperature and heating rate        #
-#   -  PDF Graphs dir: /03_Charts/{Material}/N2                        #
+#   -  PDF Graphs dir: /03_Charts/{Material}/STA/N2                    #
 #      Graphs: Apparent Heat Capacity, DSC Derivative, Heat Flow Rate,  #
 #      Normalized Mass, Normalized Mass Loss Rate                       #
 #                                                                       #
-#      CSV Tables dir: /01_Data/{Material}/                            #
+#      CSV Tables dir: /01_Data/{Material}/STA                         #
 #      Tables: Melting Temperature Table                                #
 # ********************************************************************* #
 
 # --------------- #
 # Import Packages #
 # --------------- #
-import os
-import glob
+from incremental_plots import legacy_plots
+from Utilities import sta_paths
+
+plots = legacy_plots(__file__, "STA", dependencies=[sta_paths.__file__])
+
+from itertools import groupby
 import numpy as np
 import pandas as pd
 import math
 import matplotlib.pyplot as plt
 from scipy.signal import savgol_filter
 from scipy import integrate
-import git
 from pybaselines import Baseline, utils
 
 label_size = 20
@@ -60,7 +63,8 @@ def create_1plot_fig():
 
 def plot_mean_data(df):
 
-    hr_dict = {'3K_min':'r', '10K_min':'g', '30K_min':'b'}
+    hr_dict = {'3K_min':'r', '5K_min':'purple', '10K_min':'g', '20K_min':'orange',
+               '30K_min':'b', '40K_min':'teal'}
 
     for i in hr_dict.keys():
         try:
@@ -81,8 +85,8 @@ def plot_mean_data(df):
         except:
             continue
 
-        y_max = upper_lim.max()
-        y_min = lower_lim.min()
+        y_max = upper_lim.max() if upper_lim.notna().any() else mean_hr_df.iloc[:, 0].max()
+        y_min = lower_lim.min() if lower_lim.notna().any() else mean_hr_df.iloc[:, 0].min()
 
         x_max = max(df.index)
         x_min = min(df.index)
@@ -91,7 +95,7 @@ def plot_mean_data(df):
 
 def format_and_save_plot(xlims, ylims, inc, file_loc):
     axis_dict = {'Mass': 'Normalized Mass', 'MLR': 'Normalized MLR (1/s)', 'Flow': 'Heat Flow Rate (W/g)', 'Cp': 'Apparent Heat Capacity (J/g-K)', 'd': 'DSC Derivative (W/g-K)'}
-    keyword = file_loc.split('.pdf')[0].split('_')[-1]
+    keyword = file_loc.stem.rsplit('_', 1)[-1]
 
     # Set tick parameters
     ax1.tick_params(labelsize=tick_size, length=8, width=0.75, direction = 'inout')
@@ -126,10 +130,7 @@ def format_and_save_plot(xlims, ylims, inc, file_loc):
     empty_labels = ['']*len(xticks_list)
     ax3.set_xticklabels(empty_labels)
 
-    #Get github hash to display on graph
-    repo = git.Repo(search_parent_directories=True)
-    sha = repo.head.commit.hexsha
-    short_sha = repo.git.rev_parse(sha, short=True)
+    short_sha = plots.version
 
     ax1.text(1, 1,'Repository Version: ' + short_sha,
          horizontalalignment='right',
@@ -154,26 +155,24 @@ save_dir = '../03_Charts/'
 
 plot_dict = {'Normalized Mass':'Mass', 'Normalized MLR':'MLR', 'Heat Flow Rate':'Heat_Flow', 'Apparent Heat Capacity':'Cp', 'DSC_deriv':'d'}
 
-for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=str.lower):
-    material = d
+for job in plots.jobs:
+    material = job.material
+    sta_dir = sta_paths.directory(data_dir, material)
     melt_temp = []
     melt_onset = []
     melt_enth = []
-    if os.path.isdir(f'{data_dir}{d}/STA/'):
+    if sta_dir.is_dir():
         print(f'{material} STA')
         plot_data_df = pd.DataFrame()
-        for d_ in os.scandir(f'{data_dir}{d}/STA/N2/'):
+        for HR, files in groupby(job.paths, key=lambda p: p.parent.name):
             data_df = pd.DataFrame()
             reduced_df = pd.DataFrame()
-            for f in glob.iglob(f'{d_.path}/*.csv'):
-                HR = d_.path.split('/')[-1]
-                if 'Meta' in f:
+            for f in files:
+                if 'Meta' in f.name:
                     continue
                 else:
                     # import data for each test
-                    fid = f.split('/')[-1]
-                    fid_meta = fid.replace('Data', 'Meta')
-                    f_meta = f.replace(fid, fid_meta)
+                    f_meta = f.with_name(f.name.replace('Data', 'Meta'))
 
                     data_temp_df = pd.read_csv(f, header = 0)
                     meta_temp_df = pd.read_csv(f_meta).squeeze()
@@ -204,7 +203,7 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
 
                     data_temp_df['Apparent Heat Capacity (J/g-K)'] = data_temp_df['DSC/(mW/mg)']/data_temp_df['Heating rate (K/s)']
 
-                    col_name = f.split('.csv')[0].split('_')[-1]
+                    col_name = f.stem.split('_')[-1]
                     data_temp_df['Temp (C)'] = data_temp_df['Temp (C)'].round(decimals = 1)
 
                     min_lim = data_temp_df['Temp (C)'].iloc[1] - ((data_temp_df['Temp (C)'].iloc[1])%1)
@@ -249,7 +248,7 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
                         i = round(i, 1)
                         j = round(i-3, 1)
                         k = round(i+3, 1)
-                        if i < 60 or i > 400:
+                        if i < 60 or i > 400 or j not in reduced_df.index or k not in reduced_df.index:
                             continue
                         elif reduced_df.abs().loc[j,'DSC_deriv'] > d_dsc_threshold and reduced_df.abs().loc[k,'DSC_deriv'] > d_dsc_threshold:
                             if reduced_df.abs().loc[i,'Normalized MLR (1/s)'] < mlr_threshold:
@@ -287,6 +286,8 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
                         data_df = reduced_df
                     else:
                         data_df = pd.concat([data_df, reduced_df], axis = 1)
+            if data_df.empty:
+                continue
             for m in plot_dict.keys():
                 data_sub = data_df.filter(regex = m)
                 plot_data_df.loc[:,f'{m} {HR} mean'] = data_df.filter(regex = m).mean(axis = 1)
@@ -306,9 +307,11 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
             melt_df.at['Enthalpy of Melting (J/g-K)', 'Mean'] = np.mean(np.array(melt_enth)).round(1)
             melt_df.at['Enthalpy of Melting (J/g-K)', 'Std. Dev.'] = np.std(np.array(melt_enth)).round(1)
 
-            melt_df.to_csv(f'{data_dir}{material}/STA/{material}_STA_Analysis_Melting_Temp_Table.csv')
+            melting_table = sta_dir / f'{material}_STA_Analysis_Melting_Temp_Table.csv'
+            melt_df.to_csv(job.output(melting_table))
 
-        plot_dir = f'../03_Charts/{material}/STA/N2/'
+        plot_dir = sta_paths.directory(save_dir, material) / 'N2'
+        plot_dir.mkdir(parents=True, exist_ok=True)
 
         plot_inc = {'Mass': 0.2, 'MLR': 0.001, 'Heat_Flow': 0.5, 'Cp': 0.5, 'd': 0.1}
 
@@ -334,11 +337,9 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
 
             print(ylims)
 
-            if not os.path.exists(plot_dir):
-                os.makedirs(plot_dir)
-
             suffix = plot_dict[m]
-            format_and_save_plot(xlims, ylims, inc, f'{plot_dir}{material}_STA_{suffix}.pdf')
+            format_and_save_plot(xlims, ylims, inc, job.output(plot_dir / f'{material}_STA_{suffix}.pdf'))
+        job.complete()
 
     else:
         continue

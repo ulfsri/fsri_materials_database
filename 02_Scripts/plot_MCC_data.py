@@ -14,16 +14,18 @@
 # --------------- #
 # Import Packages #
 # --------------- #
+from incremental_plots import legacy_plots
+
+plots = legacy_plots(__file__, "MCC")
+
 import os
 import os.path # check for file existence
-import glob
 import numpy as np
 import pandas as pd
 import math
 import matplotlib.pyplot as plt
 from scipy.signal import savgol_filter
 from scipy import integrate
-import git
 
 label_size = 20
 tick_size = 18
@@ -82,8 +84,9 @@ def plot_mean_data(df):
     ax1.fill_between(df.index, df['HRR_mean'] - 2 * df['HRR_std'],
                      df['HRR_mean'] + 2 * df['HRR_std'], color='k', alpha=0.2)
 
-    y_max = max(df.loc[:, 'HRR_mean'] + 2 * df.loc[:, 'HRR_std'])
-    y_min = min(df.loc[:, 'HRR_mean'] - 2 * df.loc[:, 'HRR_std'])
+    spread = 2 * df['HRR_std'].fillna(0)
+    y_max = max(df['HRR_mean'] + spread)
+    y_min = min(df['HRR_mean'] - spread)
 
     x_max = max(df.index)
     x_min = min(df.index)
@@ -126,9 +129,7 @@ def format_and_save_plot(xlims, ylims, file_loc):
     ax3.set_xticklabels(empty_labels)
 
     # Get github hash to display on graph
-    repo = git.Repo(search_parent_directories=True)
-    sha = repo.head.commit.hexsha
-    short_sha = repo.git.rev_parse(sha, short=True)
+    short_sha = plots.version
 
     ax1.text(1, 1, 'Repository Version: ' + short_sha,
              horizontalalignment='right',
@@ -154,7 +155,8 @@ def format_and_save_plot(xlims, ylims, file_loc):
 data_dir = '../01_Data/'
 save_dir = '../03_Charts/'
 
-for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=str.lower):
+for job in plots.jobs:
+    d = job.material
     material = d
     ylims = [0, 0]
     xlims = [0, 0]
@@ -165,18 +167,18 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
     all_col_names = []
     if os.path.isdir(f'{data_dir}{d}/MCC/'):
         print(material + ' MCC')
-        for f in glob.iglob(f'{data_dir}{d}/MCC/*.txt'):
-            if 'mass' in f.lower():
+        for f in job.paths:
+            if 'mass' in f.name.lower():
                 continue
             else:
                 # import data for each test
                 header_df = pd.read_csv(f, header=None, sep='\t', nrows=3, index_col=0).squeeze()
                 initial_mass = float(header_df.at['Sample Weight (mg):'])
                 data_temp_df = pd.read_csv(f, sep='\t', header=10, index_col='Time (s)')
-                fid = open(f.split('.txt')[0] + '_FINAL_MASS.txt', 'r')
-                final_mass = float(fid.readlines()[0].split('/n')[0])
+                with f.with_name(f.stem + '_FINAL_MASS.txt').open() as fid:
+                    final_mass = float(fid.readline())
 
-                col_name = f.split('.txt')[0].split('_')[-1]
+                col_name = f.stem.split('_')[-1]
                 # print(col_name)
                 if "O" not in col_name: # to ignore outliers (run code only for repetitions)
 
@@ -252,6 +254,7 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
     if not os.path.exists(plot_dir):
         os.makedirs(plot_dir)
 
-    format_and_save_plot(xlims, ylims, f'{plot_dir}{material}_MCC_HRR.pdf')
+    format_and_save_plot(xlims, ylims, job.output(f'{plot_dir}{material}_MCC_HRR.pdf'))
 
-    hoc_df.to_csv(f'{data_dir}{material}/MCC/{material}_MCC_Heats_of_Combustion.csv', float_format='%.2f')
+    hoc_df.to_csv(job.output(f'{data_dir}{material}/MCC/{material}_MCC_Heats_of_Combustion.csv'), float_format='%.2f')
+    job.complete()

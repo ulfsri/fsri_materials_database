@@ -1,4 +1,7 @@
-import glob
+from incremental_plots import legacy_plots
+
+plots = legacy_plots(__file__, "IS", only="Nylon")
+
 import os
 import numpy as np
 import matplotlib.pylab as plt
@@ -8,7 +11,6 @@ import matplotlib.pyplot as plt
 import re
 from scipy import integrate
 import plotly.graph_objects as go
-import git
 
 # Define other general plot parameters
 label_size = 20
@@ -114,9 +116,7 @@ def format_and_save_plot(file_loc, material):
 	# ax1.autoscale(enable = True, axis = 'both')
 
 	#Get github hash to display on graph
-	repo = git.Repo(search_parent_directories=True)
-	sha = repo.head.commit.hexsha
-	short_sha = repo.git.rev_parse(sha, short=True)
+	short_sha = plots.version
 
 	# fig.add_annotation(dict(font=dict(color='black',size=15),
 	# 									x=1,
@@ -200,24 +200,21 @@ def lsqfity(X, Y):
 
 t_range = np.linspace(600,2000,8)
 
-for material in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=str.lower):
-	# if material != 'Luan_Panel':
-	# 	continue
-	if material != 'Nylon':
-		continue	
+for job in plots.jobs:
+	material = job.material
 	trans_sample_df = pd.DataFrame()
 	trans_trap_df = pd.DataFrame()
 	sample_df = pd.DataFrame()
 	trap_df = pd.DataFrame()
 	if os.path.isdir(f'{data_dir}{material}/FTIR/IS'):
-		fid_list = list(glob.iglob(f'{data_dir}{material}/FTIR/IS/*.dpt')) 
+		fid_list = [path.as_posix() for path in job.paths]
 		fid_list_trans = [i for i in fid_list if 'Trans' in i]
 		fid_list_ref = [i for i in fid_list if 'Trans' not in i]
 		if fid_list_trans:
 			thickness_list = []
 			for f in sorted(fid_list_trans):
 				rep = f.split('_')[-1].split('.dpt')[0]
-				r = re.compile('\d\.\d*')
+				r = re.compile(r'\d\.\d*')
 				thickness = list(filter(r.match, f.split('_')))[0]
 				thickness_list.append(thickness)
 				temp_df = pd.read_csv(f, index_col = 0, header=None, names=['wavenumber', 'transmittance'])
@@ -373,4 +370,5 @@ for material in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")
 				os.makedirs(plot_dir)
 
 			print('Plotting Chart')
-			format_and_save_plot(f'{plot_dir}{material}_Absorption_coefficient.png',material)
+			format_and_save_plot(job.output(f'{plot_dir}{material}_Absorption_coefficient.png'),material)
+			job.complete()

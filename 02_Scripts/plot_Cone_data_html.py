@@ -15,8 +15,11 @@
 # --------------- #
 # Import Packages #
 # --------------- #
+from incremental_plots import legacy_plots
+
+plots = legacy_plots(__file__, "Cone")
+
 import os
-import glob
 import numpy as np
 import pandas as pd
 import math
@@ -24,7 +27,6 @@ import matplotlib.pyplot as plt
 from scipy.signal import savgol_filter
 from scipy.integrate import trapezoid
 import plotly.graph_objects as go
-import git
 
 ### Fuel Properties ###
 e = 13100 # [kJ/kg O2] del_hc/r_0
@@ -79,10 +81,7 @@ def format_and_save_plot(quantity, file_loc,m):
     # fig.update_layout(autosize=True, width=513, height=450,margin=dict(l=25,r=25,b=40,t=40))
     fig.update_layout(margin=dict(l=25,r=25,b=40,t=40,pad=4))
 
-    #Get github hash to display on graph
-    repo = git.Repo(search_parent_directories=True)
-    sha = repo.head.commit.hexsha
-    short_sha = repo.git.rev_parse(sha, short=True)
+    short_sha = plots.version
 
     fig.add_annotation(dict(font=dict(color='black',size=15),
                                         x=1,
@@ -94,7 +93,7 @@ def format_and_save_plot(quantity, file_loc,m):
                                         xref="paper",
                                         yref="paper"))
 
-    fig.write_html(file_loc.replace(' ','_'),include_plotlyjs="cdn")
+    fig.write_html(file_loc,include_plotlyjs="cdn")
     plt.close()
 
 data_dir = '../01_Data/'
@@ -106,7 +105,8 @@ quant_list = ['HRRPUA', 'MLR', 'SPR', 'Extinction Coefficient'] #'EHC', 'CO Yiel
 y_max_dict = {'HRRPUA':500, 'MLR':1, 'SPR':5, 'Extinction Coefficient':2} #'EHC':50000, 'CO':0.1, 'Soot':0.1,'SEA':1000,
 y_inc_dict = {'HRRPUA':100, 'MLR':0.2, 'SPR':1, 'Extinction Coefficient':0.5} #'EHC':10000, 'CO':0.02, 'Soot':0.02,'SEA':200,
 
-for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=str.lower):
+for job in plots.jobs:
+    d = job.material
     df_dict = {}
     material = d
     output_df = pd.DataFrame()
@@ -120,8 +120,9 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
             hf_list =  pd.read_csv(f'{data_dir}{d}/Cone/hf_list.csv') # for parsing hf outside of base set of ranges
         else:
             hf_list = hf_list_default
-        for f in sorted(glob.iglob(f'{data_dir}{d}/Cone/*.csv')):
-            if 'scan' in f.lower():
+        for path in job.paths:
+            if 'scan' in path.name.lower():
+                f = path.as_posix()
                 label_list = f.split('.csv')[0].split('_')
                 label = label_list[-3].split('Scan')[0] + '_' + label_list[-1]
                 data_temp_df = pd.read_csv(f, header = 0, skiprows = [1, 2, 3, 4], index_col = 'Names')
@@ -256,7 +257,8 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
                 if not os.path.exists(plot_dir):
                     os.makedirs(plot_dir)
 
-                format_and_save_plot(n, f'{plot_dir}{material}_Cone_{n}_{m}.html',m)
+                target = f'{plot_dir}{material}_Cone_{n}_{m}.html'.replace(' ', '_')
+                format_and_save_plot(n, job.output(target), m)
 
     else:
         continue
@@ -267,7 +269,7 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
     for hf in hf_list:
         html_df = output_df.filter(like=hf)
         html_df = html_df.rename(columns=lambda x: hf +' kW/m\u00b2 ' + x.split('_')[-1])
-        html_df.to_html(f'{data_dir}{material}/Cone/{material}_Cone_Analysis_HRRPUA_Table_{hf}.html', float_format='%.2f', encoding='UTF-8', border=0)
+        html_df.to_html(job.output(f'{data_dir}{material}/Cone/{material}_Cone_Analysis_HRRPUA_Table_{hf}.html'), float_format='%.2f', encoding='UTF-8', border=0)
 
         co_hf_df = co_df.filter(like=hf)
         co_html_df.loc[hf,'Mean CO Yield [g/g]'] = np.around(co_hf_df.mean(axis=1).to_numpy()[0], decimals=3)
@@ -281,10 +283,11 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
         soot_html_df.index.names = ['Incident Heat Flux [kW/m\u00b2]']
 
     co_html_df = co_html_df.reset_index()
-    co_html_df.to_html(f'{data_dir}{material}/Cone/{material}_Cone_Analysis_CO_Table.html',index=False, encoding='UTF-8', border=0)
+    co_html_df.to_html(job.output(f'{data_dir}{material}/Cone/{material}_Cone_Analysis_CO_Table.html'),index=False, encoding='UTF-8', border=0)
 
     if soot_html_df.isnull().values.any():
         pass
     else:
         soot_html_df = soot_html_df.reset_index()
-        soot_html_df.to_html(f'{data_dir}{material}/Cone/{material}_Cone_Analysis_Soot_Table.html',index=False, encoding='UTF-8', border=0)
+        soot_html_df.to_html(job.output(f'{data_dir}{material}/Cone/{material}_Cone_Analysis_Soot_Table.html'),index=False, encoding='UTF-8', border=0)
+    job.complete()
