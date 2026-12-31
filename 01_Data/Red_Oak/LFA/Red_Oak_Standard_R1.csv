@@ -1,0 +1,50 @@
+#material,Red_Oak
+#sample_name,RO
+#identity,Red Oak
+#replicate,1
+#test_datetime,2023-12-20 12:27:45
+#database,Materials_Database.mdb
+#layer_materials,Red Oak
+#layer_thicknesses_mm,1.197
+#orientation,unspecified
+#operator,Grayson
+#instrument,LFA46700B-1067-L
+#coating,Graphite
+#sample_notes,Sample #4
+#match_notes,
+#runsheet_row,5
+#runsheet_material,Red Oak
+#runsheet_sample,4
+#runsheet_operator,Grayson
+#mass_mg,119.02
+#diameter_mm,12.6725
+#thickness_mm,1.197
+#density_kg_m3,788.3359182091292
+#runsheet_notes,"Mass after coating: 121.07 mg, after test mass: 120.85 mg"
+#specimen_basis,single layer
+#mdb_diameter_mm,12.67
+#mdb_layer_densities_g_cm3,0.722
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman)
+#model_application,finite pulse; linear preflash baseline; face and rim losses
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2."
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.
+#sta_used,no
+#dil_used,yes
+#sta_source,
+#expansion_source,DIL Red_Oak: unspecified
+#shots,24
+#shots_used,24
+#shots_review,24
+#shots_excluded,0
+#shots_rejected,0
+#shots_failed,0
+#shots_multilayer,0
+#temperature_rows,6
+##
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25.0,0.214418046916,0.00017104154370566554,0.00010229366868123815,0.005871764038135
+50.0,0.206126300274,0.0002500875269992558,8.708216316338159e-05,0.0052252966963525
+75.0,0.197841094399,0.00012319358772942265,7.486509765102643e-05,0.0046995317009
+100.0,0.18911282322325002,0.0005816245650370626,7.749843386176468e-05,0.0050543548872750005
+125.0,0.18139420598425,0.0001384340666749889,7.075381417532562e-05,0.00484093099106
+150.0,0.174160186848,0.00010978972295857091,6.0109921482446497e-05,0.0042986564752525

@@ -1,0 +1,53 @@
+#material,EcoSmart_Type_X_Core
+#sample_name,USG_EcoSmart_X_Core_R1_S2
+#identity,USG_EcoSmart_Type_X_Core_R1
+#replicate,2
+#test_datetime,2025-02-24 15:04:56
+#database,Materials_Database.mdb
+#layer_materials,EcoSmart_Type_X_Core
+#layer_thicknesses_mm,1.54
+#orientation,unspecified
+#operator,John
+#instrument,LFA46700B-1067-L
+#coating,Graphite
+#sample_notes,"USG_EcoSmart_Type_X, core only. Run 1, Sample 2."
+#match_notes,
+#runsheet_row,145
+#runsheet_material,USG_EcoSmart_Type_X_Core_R1
+#runsheet_sample,2
+#runsheet_operator,John
+#mass_mg,109.58
+#diameter_mm,12.440000000000001
+#thickness_mm,1.5375
+#density_kg_m3,586.3886148436462
+#runsheet_notes,"Position D.  Sample 2 in February 21, 2025 notebook entry. | Test date:  Feb. 24, 2025."
+#specimen_basis,single layer
+#mdb_diameter_mm,12.44
+#mdb_layer_densities_g_cm3,0.565
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman)
+#model_application,finite pulse; linear preflash baseline; face and rim losses
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2."
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.
+#sta_used,yes
+#dil_used,yes
+#sta_source,EcoSmart_Type_X_Core
+#expansion_source,MDB DIL EcoSmart_X_DIL.csv
+#shots,27
+#shots_used,25
+#shots_review,25
+#shots_excluded,2
+#shots_rejected,0
+#shots_failed,0
+#shots_multilayer,0
+#temperature_rows,9
+##
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25.0,0.2930172881206667,0.013842875941065973,0.0004091828076941248,0.0146613805819
+50.0,0.269035378515,0.0001763890135668107,0.0004043583767950342,0.01608897777933333
+75.0,0.25616046000049997,0.00028746437441724826,0.00047871451779338004,0.0163869926992
+100.0,0.241449702193,0.007258907332465221,0.0004336716068115672,0.019232616150433333
+200.0,0.21422745837333335,0.0001649356857455964,0.0005816880751251752,0.029025896734733332
+300.0,0.198206059729,0.00013531125871546305,0.00039929141945296577,0.021443440137233333
+400.0,0.20147579577566666,0.00046440124886441543,0.0003813769984805282,0.0196090320481
+500.0,0.216268774278,0.0007953858482561261,0.0003968131156031223,0.0185273112727
+600.0,0.227619414964,0.0013327072728940327,0.0004940642650968567,0.0172031643591

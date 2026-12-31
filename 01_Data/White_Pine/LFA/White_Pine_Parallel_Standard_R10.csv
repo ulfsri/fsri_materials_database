@@ -1,0 +1,56 @@
+#material,White_Pine,,,
+#sample_name,White_Pine_R5_Parallel_Grain_S2,,,
+#identity,White_Pine_R5,,,
+#replicate,10,,,
+#test_datetime,10/7/2025 13:54,,,
+#database,Materials_Database.mdb,,,
+#layer_materials,White Pine,,,
+#layer_thicknesses_mm,1.082,,,
+#orientation,Parallel_Grain,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,,,,
+#runsheet_row,209,,,
+#runsheet_material,White_Pine_R5,,,
+#runsheet_sample,2,,,
+#runsheet_operator,Luqing,,,
+#mass_mg,65.54,,,
+#diameter_mm,12.65,,,
+#thickness_mm,1.082,,,
+#density_kg_m3,481.9569462,,,
+#runsheet_notes,"Position D; | Test date: Oct 7,2025 | Grain orientation: parellel; S2 has higher density probably because of the higher portion of the dark grain",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.65,,,
+#mdb_layer_densities_g_cm3,0.401,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,yes,,,
+#dil_used,yes,,,
+#sta_source,White_Pine,,,
+#expansion_source,DIL White_Pine: parallel,,,
+#shots,48,,,
+#shots_used,48,,,
+#shots_review,48,,,
+#shots_excluded,0,,,
+#shots_rejected,0,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,12,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.363762964,0.004454661,0.000193479,0.006232201
+50,0.377541247,0.001469641,0.000291461,0.009114277
+75,0.360265026,0.00032809,0.000239239,0.007892717
+100,0.341262737,0.000144376,0.000186286,0.006534087
+150,0.309286629,0.001151495,0.000142724,0.00554136
+200,0.28692925,0.000579529,0.000126746,0.00537057
+250,0.268864887,0.00042812,0.000117913,0.005349189
+300,0.249762803,0.000888675,0.000100141,0.004946094
+350,0.172738872,0.004208752,9.73E-05,0.006967442
+400,0.141268013,0.000604062,0.000175393,0.01495839
+500,0.184718932,0.002450205,0.000289042,0.018498849
+600,0.24040615,0.002531718,0.000371688,0.018472047

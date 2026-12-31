@@ -1,0 +1,100 @@
+{
+	"material": "Glued Laminated Timber",
+	"alternate names": [
+		"glulam",
+		"glue-laminated timber",
+		"laminated timber beam",
+		"AWC",
+		"engineered lumber",
+		"AWC_Glulam"
+	],
+	"material_dir": "Glued_Laminated_Timber",
+	"parent material": "",
+	"component material": [],
+	"material category": [
+		"engineered wood",
+		"structural"
+	],
+	"image file": "Glued_Laminated_Timber.jpg",
+	"image 600x400 file": "Glued_Laminated_Timber600x400.jpg",
+	"video file": "",
+	"description": "Glued laminated timber is made by bonding layers of lumber with their grain running in the same direction to form structural members such as beams and columns.",
+	"short desc": "Structural timber made from layers of lumber bonded together.",
+	"source": "Samples cut from a Douglas fir laminated beam identified by the 24F-V4 specification.",
+	"density": "668 kg/m<sup>3</sup>",
+	"property scales": [
+		"milligram",
+		"bench scale"
+	],
+	"measured property": [
+	{
+		"test name": "thermal conductivity",
+		"test description": "",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Unconditioned",
+				"graph": "HFM/Glued_Laminated_Timber_HFM_Wet_conductivity.html",
+				"table": "HFM/Glued_Laminated_Timber_HFM_Wet_conductivity.html"
+			},
+			{
+				"display name": "Dried",
+				"graph": "HFM/Glued_Laminated_Timber_HFM_Dry_conductivity.html",
+				"table": "HFM/Glued_Laminated_Timber_HFM_Dry_conductivity.html"
+			}
+		]
+	},
+	{
+		"test name": "thermal diffusivity",
+		"test description": "",
+		"display name": "",
+		"graph": "LFA/Glued_Laminated_Timber_Thermal_Diffusivity.html",
+		"table": "LFA/Glued_Laminated_Timber_Thermal_Diffusivity.html"
+	},
+	{
+		"test name": "thermal expansion",
+		"test description": "",
+		"display name": "",
+		"nested tests": [
+			{
+				"display name": "Relative Length Change",
+				"graph": "DIL/Glued_Laminated_Timber_Relative_Length_Change.html",
+				"table": "DIL/Glued_Laminated_Timber_Relative_Length_Change.html"
+			}
+		]
+	},
+	{
+		"test name": "mass loss rate",
+		"test description": "Initial-mass-normalized mass loss rate [1/s] was measured in the simultaneous thermal analyzer experiments at three heating rates: 3 K/min, 10 K/min, and 30 K/min.",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Simultaneous Thermal Analyzer",
+				"graph": "STA/N2/Glued_Laminated_Timber_STA_MLR.html"
+			}		]
+	}],
+	"derived property": [
+	{
+		"test name": "density",
+		"test description": "",
+		"display name": "",
+		"graph": "Derived/Glued_Laminated_Timber_Density.html"
+	},
+	{
+		"test name": "thermal conductivity",
+		"test description": "",
+		"display name": "",
+		"graph": "Derived/Glued_Laminated_Timber_Thermal_Conductivity.html"
+	},
+	{
+		"test name": "temperature at onset of decomposition",
+		"test description": "",
+		"display name": "",
+		"table": "STA/Glued_Laminated_Timber_STA_Decomposition_Onset_Temp_Table.html"
+	},
+	{
+		"test name": "emissivity",
+		"test description": "",
+		"display name": "",
+		"table": "FTIR/IS/Glued_Laminated_Timber_Emissivity.html",
+		"graph": "FTIR/IS/Glued_Laminated_Timber_Emissivity.html"
+	}]
+}

@@ -1,0 +1,53 @@
+#material,EcoSmart_Type_X_Core
+#sample_name,USG_EcoSmart_X_Core_R3_S2
+#identity,USG_EcoSmart_Type_X_Core_R3
+#replicate,6
+#test_datetime,2025-03-24 15:38:24
+#database,Materials_Database.mdb
+#layer_materials,EcoSmart_Type_X_Core
+#layer_thicknesses_mm,4.739
+#orientation,unspecified
+#operator,John
+#instrument,LFA46700B-1067-L
+#coating,Graphite
+#sample_notes,"USG_EcoSmart_Type_X, core only. Run 3, Sample 2."
+#match_notes,
+#runsheet_row,163
+#runsheet_material,USG_EcoSmart_Type_X_Core_R3
+#runsheet_sample,2
+#runsheet_operator,John
+#mass_mg,331.93
+#diameter_mm,12.6025
+#thickness_mm,4.739
+#density_kg_m3,561.5087181703591
+#runsheet_notes,"Position D.  Sample 2 in March 24, 2025 notebook entry. | Test date: March 24, 2025"
+#specimen_basis,single layer
+#mdb_diameter_mm,12.6
+#mdb_layer_densities_g_cm3,0.565
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman)
+#model_application,finite pulse; linear preflash baseline; face and rim losses
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2."
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.
+#sta_used,yes
+#dil_used,yes
+#sta_source,EcoSmart_Type_X_Core
+#expansion_source,MDB DIL EcoSmart_X_DIL.csv
+#shots,27
+#shots_used,27
+#shots_review,27
+#shots_excluded,0
+#shots_rejected,0
+#shots_failed,0
+#shots_multilayer,0
+#temperature_rows,9
+##
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25.0,0.3034254297776667,0.007031912895079329,0.0003746177545006978,0.012225542223533333
+50.0,0.28241184107333334,0.0024442227146825265,0.0002243452394606958,0.00788468313353
+75.0,0.2639107885786667,0.00272044292132642,0.0002133252379277327,0.00790996955449
+100.0,0.249916130553,0.004548351982308061,0.000286991036487303,0.011007754697766667
+200.0,0.26065784796433333,0.005847939102533998,0.0009714753859528228,0.0346618670207
+300.0,0.232283639766,0.00133569087027728,0.00041053544941691824,0.0135717128549
+400.0,0.24401443384133334,0.00043753453704334263,0.00035977908588495536,0.010076375096733333
+500.0,0.276878202086,0.003712511424521228,0.00032006087810151934,0.00821595046363
+600.0,0.28482022757000003,0.005966893777021837,0.0007313595002982403,0.01400975636147

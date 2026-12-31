@@ -1,0 +1,67 @@
+{
+	"material": "Laminated Strand Lumber",
+	"alternate names": [
+		"LSL",
+		"rim board",
+		"rimboard",
+		"OSB/LSL rim board",
+		"129_Rimboard"
+	],
+	"material_dir": "Laminated_Strand_Lumber",
+	"parent material": "",
+	"component material": [],
+	"material category": [
+		"engineered wood",
+		"structural"
+	],
+	"image file": "Laminated_Strand_Lumber.jpg",
+	"image 600x400 file": "Laminated_Strand_Lumber600x400.jpg",
+	"video file": "",
+	"description": "Laminated strand lumber (LSL) is made by bonding aligned wood strands under pressure. The tested rim board combines LSL and oriented strand board (OSB).",
+	"short desc": "An engineered wood rim board made with OSB and laminated strand lumber.",
+	"source": "Samples cut from a mixed OSB/LSL rim board approximately 30 mm thick.",
+	"density": "650 kg/m<sup>3</sup> (estimated)",
+	"property scales": [
+		"milligram",
+		"bench scale"
+	],
+	"measured property": [
+	{
+		"test name": "thermal conductivity",
+		"test description": "",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Unconditioned",
+				"graph": "HFM/Laminated_Strand_Lumber_HFM_Wet_conductivity.html",
+				"table": "HFM/Laminated_Strand_Lumber_HFM_Wet_conductivity.html"
+			},
+			{
+				"display name": "Dried",
+				"graph": "HFM/Laminated_Strand_Lumber_HFM_Dry_conductivity.html",
+				"table": "HFM/Laminated_Strand_Lumber_HFM_Dry_conductivity.html"
+			}
+		]
+	},
+	{
+		"test name": "mass loss rate",
+		"test description": "Initial-mass-normalized mass loss rate [1/s] was measured in the simultaneous thermal analyzer experiments at three heating rates: 3 K/min, 10 K/min, and 30 K/min.",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Simultaneous Thermal Analyzer",
+				"graph": "STA/N2/Laminated_Strand_Lumber_STA_MLR.html"
+			}		]
+	}],
+	"derived property": [
+	{
+		"test name": "apparent specific heat capacity",
+		"test description": "",
+		"display name": "",
+		"graph": "STA/N2/Laminated_Strand_Lumber_STA_Cp_10K_min.html"
+	},
+	{
+		"test name": "temperature at onset of decomposition",
+		"test description": "",
+		"display name": "",
+		"table": "STA/Laminated_Strand_Lumber_STA_Decomposition_Onset_Temp_Table.html"
+	}]
+}

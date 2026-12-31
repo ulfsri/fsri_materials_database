@@ -1,0 +1,56 @@
+#material,Red_Pine,,,
+#sample_name,Red_Pine_R4_Parallel_Grain_S2,,,
+#identity,Red_Pine_R4,,,
+#replicate,8,,,
+#test_datetime,10/14/2025 17:09,,,
+#database,Materials_Database.mdb,,,
+#layer_materials,Red Pine,,,
+#layer_thicknesses_mm,1.958,,,
+#orientation,Parallel_Grain,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,Runsheet diameter differs from MDB by >0.01 mm,,,
+#runsheet_row,219,,,
+#runsheet_material,Red_Pine_R4,,,
+#runsheet_sample,2,,,
+#runsheet_operator,Luqing,,,
+#mass_mg,151.33,,,
+#diameter_mm,12.73,,,
+#thickness_mm,1.958,,,
+#density_kg_m3,607.2473887,,,
+#runsheet_notes,"Position D; | Test date: Oct 14,2025 | Parallel grain from RP specimen 2",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.7,,,
+#mdb_layer_densities_g_cm3,1.017,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,yes,,,
+#dil_used,no,,,
+#sta_source,Red_Pine,,,
+#expansion_source,LFA reference thickness,,,
+#shots,48,,,
+#shots_used,47,,,
+#shots_review,33,,,
+#shots_excluded,1,,,
+#shots_rejected,0,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,12,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.439932233,0.000514376,0.000187579,0.005167343
+50,0.472895476,0.001034909,0.000231786,0.005893455
+75,0.458510146,0.001956326,0.000243953,0.00641918
+100,0.429609251,0.000644525,0.000168978,0.004795319
+150,0.383355274,0.000669344,9.91E-05,0.003156331
+200,0.351671356,0.000901353,8.19E-05,0.002865623
+250,0.332884121,0.000684385,7.60E-05,0.002790958
+300,0.313457068,0.000687273,8.95E-05,0.003494261
+350,0.248467332,0.012789663,0.000282667,0.013701889
+400,0.208233056,0.003197772,0.000502489,0.027277095
+500,0.308412703,0.004541374,0.000748026,0.025825462
+600,0.439298176,0.004001476,0.001306273,0.026944068

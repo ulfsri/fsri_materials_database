@@ -1,0 +1,22 @@
+LABORATORY,FSRI 
+TEST IDENT,White_Pine_HF25_R1
+OPERATOR,Marino
+MATERIAL,White_Pine
+ORIENTATION,Horizontal
+HEAT FLUX,25
+SURF AREA,0.009999999776482582
+C FACTOR,0.03953419625759125
+SPEC HOLDER DIFF,-566
+SPECIMEN MASS,86.22000122070312
+SCAN TIME,0.25
+O2 DELAY TIME,9
+CO DELAY TIME,8
+CO2 DELAY TIME,7
+FLOW FACTOR,1
+SCAN COUNT,9599
+TIME TO IGN,88.25
+END OF TEST SCAN,9119
+END OF TEST TIME,2279.75
+TEST STATUS,1
+PRE TEST CMT,Dimensions: 99.68 x 99.62 x 25.55 mm; with tie wires
+POST TEST CMT,"Mass loss scale bumped at start of test (MLR spike). Ignition time delayed by few seconds. Fractures formed in middle of sample which escaping gases ignited from (view test photos). MLR exhibited rhythmic pattern towards end of test during decay stage. Sample charred, fractured, embrittled, and warped. Sample's surface was not uniform/flat after test."

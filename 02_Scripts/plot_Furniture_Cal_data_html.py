@@ -15,8 +15,12 @@
 # --------------- #
 # Import Packages #
 # --------------- #
+from incremental_plots import legacy_plots
+
+schematics = {label: f'Utilities/schematics/Furniture_Modeling_{label}.jpg' for label in ('HFG', 'TC', 'BDP')}
+plots = legacy_plots(__file__, "Furniture", dependencies=schematics.values())
+
 import os
-import glob
 import numpy as np
 import pandas as pd
 import math
@@ -25,7 +29,6 @@ from scipy.signal import savgol_filter
 from scipy.integrate import trapezoid
 import plotly.graph_objects as go
 import plotly.express as px
-import git
 from PIL import Image
 
 def apply_savgol_filter(raw_data):
@@ -58,7 +61,7 @@ def plot_hf_data(df):
             y_lower = df[col] - 2*df[col_std]
             fig.add_trace(go.Scatter(x=y_lower.index,y=y_lower,fill=None, mode='lines', line_color= hf_dict[hfg_str], hoveron='points',name='-2'+ "\u03C3"))
             fig.add_trace(go.Scatter(x=y_upper.index,y=y_upper,fill='tonexty',hoveron='points',line_color=hf_dict[hfg_str],mode='lines',opacity=0.25,name='+2'+ "\u03C3"))
-    hf_legend = Image.open('Utilities/schematics/Furniture_Modeling_HFG.jpg')
+    hf_legend = Image.open(schematics['HFG'])
     fig.add_layout_image(source = hf_legend, xref = 'x domain', yref = 'y domain', xanchor = 'right', yanchor = 'top', x = 0.95, y = 0.95, sizex = 0.4, sizey = 0.35)
 
     return()
@@ -77,7 +80,7 @@ def plot_plume_temp_data(df):
             y_lower = df[col] - 2*df[col_std]
             fig.add_trace(go.Scatter(x=y_lower.index,y=y_lower,fill=None, mode='lines', line_color= TC_dict[TC_str], hoveron='points',name='-2'+ "\u03C3"))
             fig.add_trace(go.Scatter(x=y_upper.index,y=y_upper,fill='tonexty',hoveron='points',line_color=TC_dict[TC_str],mode='lines',opacity=0.25,name='+2'+ "\u03C3"))
-    tc_legend = Image.open('Utilities/schematics/Furniture_Modeling_TC.jpg')
+    tc_legend = Image.open(schematics['TC'])
     fig.add_layout_image(source = tc_legend, xref = 'x domain', yref = 'y domain', xanchor = 'right', yanchor = 'top', x = 0.95, y = 0.95, sizex = 0.4, sizey = 0.5)
 
     return()
@@ -96,7 +99,7 @@ def plot_plume_vel_data(df):
             y_lower = df[col] - 2*df[col_std]
             fig.add_trace(go.Scatter(x=y_lower.index,y=y_lower,fill=None, mode='lines', line_color= DP_dict[DP_str], hoveron='points',name='-2'+ "\u03C3"))
             fig.add_trace(go.Scatter(x=y_upper.index,y=y_upper,fill='tonexty',hoveron='points',line_color=DP_dict[DP_str],mode='lines',opacity=0.25,name='+2'+ "\u03C3"))
-    bdp_legend = Image.open('Utilities/schematics/Furniture_Modeling_BDP.jpg')
+    bdp_legend = Image.open(schematics['BDP'])
     fig.add_layout_image(source = bdp_legend, xref = 'x domain', yref = 'y domain', xanchor = 'right', yanchor = 'top', x = 0.95, y = 0.95, sizex = 0.4, sizey = 0.5)
 
     return()
@@ -148,10 +151,7 @@ def format_and_save_plot(quantity, file_loc):
     # fig.update_layout(autosize=True, width=513, height=450,margin=dict(l=25,r=25,b=40,t=40))
     fig.update_layout(margin=dict(l=25,r=25,b=40,t=40,pad=4))
 
-    #Get github hash to display on graph
-    repo = git.Repo(search_parent_directories=True)
-    sha = repo.head.commit.hexsha
-    short_sha = repo.git.rev_parse(sha, short=True)
+    short_sha = plots.version
 
     fig.add_annotation(dict(font=dict(color='black',size=15),
                                         x=1,
@@ -165,7 +165,7 @@ def format_and_save_plot(quantity, file_loc):
 
     # fig.add_layout_image(source = 'Utilities/schematics/Furniture_Modeling_HF.jpg', xref = 'x domain', yref = 'y domain', x = 1, y = 1, xanchor = 'right', yanchor = 'top', sizex = 0.2, sizey = 0.35)
 
-    fig.write_html(file_loc.replace(' ','_'),include_plotlyjs="cdn")
+    fig.write_html(file_loc,include_plotlyjs="cdn")
     plt.close()
 
 data_dir = '../01_Data/'
@@ -173,7 +173,8 @@ save_dir = '../03_Charts/'
 
 quant_list = ['Heat Release Rate', 'Convective HRR', 'Total Heat Released', 'Load Cell', 'MLR']
 
-for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=str.lower):
+for job in plots.jobs:
+    d = job.material
     df_dict = {}
     material = d
     summary_df = pd.DataFrame()
@@ -184,8 +185,8 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
         print(material + ' Furniture Calorimeter')
         data_df = pd.DataFrame()
         reduced_df = pd.DataFrame()
-        for f in sorted(glob.iglob(f'{data_dir}{d}/Furniture_Calorimeter/*.csv')):
-            label = f.split('.csv')[0]
+        for f in job.paths:
+            label = f.stem
 
             data_temp_df = pd.read_csv(f, header = 0, index_col = 'Time (s)')
             
@@ -234,7 +235,7 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
             if not os.path.exists(plot_dir):
                 os.makedirs(plot_dir)
 
-            format_and_save_plot(n, f'{plot_dir}{material}_{n}.html')
+            format_and_save_plot(n, job.output(f'{plot_dir}{material}_{n}.html'.replace(' ', '_')))
 
         # Plot heat flux data
 
@@ -256,7 +257,7 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
         if not os.path.exists(plot_dir):
             os.makedirs(plot_dir)
 
-        format_and_save_plot('HF', f'{plot_dir}{material}_HF.html')
+        format_and_save_plot('HF', job.output(f'{plot_dir}{material}_HF.html'))
 
         # Plot plume temperature data
 
@@ -278,7 +279,7 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
         if not os.path.exists(plot_dir):
             os.makedirs(plot_dir)
 
-        format_and_save_plot('Temp', f'{plot_dir}{material}_TCPlume.html')
+        format_and_save_plot('Temp', job.output(f'{plot_dir}{material}_TCPlume.html'))
 
         # Plot plume velocity data
 
@@ -300,7 +301,8 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
         if not os.path.exists(plot_dir):
             os.makedirs(plot_dir)
 
-        format_and_save_plot('Vel', f'{plot_dir}{material}_Plume_Vel.html')
+        format_and_save_plot('Vel', job.output(f'{plot_dir}{material}_Plume_Vel.html'))
+        job.complete()
 
     else:
         continue

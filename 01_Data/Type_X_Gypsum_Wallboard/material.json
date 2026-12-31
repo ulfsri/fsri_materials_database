@@ -1,0 +1,66 @@
+{
+	"material": "Type X Gypsum Wallboard",
+	"alternate names": [
+		"Type X drywall",
+		"Type X gypsum board",
+		"Type X plasterboard",
+		"143USG_TypeX_BP",
+		"Type_X_Gypsum",
+		"USG",
+		"fire-rated",
+		"gypboard",
+		"CertainTeed_X",
+		"USG_X"
+	],
+	"material_dir": "Type_X_Gypsum_Wallboard",
+	"parent material": "",
+	"component material": [
+		"Type X Gypsum Wallboard - Gypsum Core",
+		"Type X Gypsum Wallboard - Painted Paper",
+		"Type X Gypsum Wallboard - Unpainted Paper"
+	],
+	"material category": [
+		"interior finish"
+	],
+	"image file": "Type_X_Gypsum_Wallboard.jpg",
+	"image 600x400 file": "Type_X_Gypsum_Wallboard600x400.jpg",
+	"video file": "",
+	"description": "Type X gypsum wallboard is a paper-faced panel with a gypsum core formulated for use in fire-resistant wall and ceiling assemblies.",
+	"short desc": "Type X gypsum board for interior walls and ceilings.",
+	"source": "Samples cut from commercially-available Type X gypsum wallboard approximately 15.8 mm thick.",
+	"density": "556 kg/m<sup>3</sup>",
+	"property scales": [
+		"bench scale"
+	],
+	"measured property": [
+	{
+		"test name": "thermal conductivity",
+		"test description": "",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Unconditioned",
+				"graph": "HFM/Type_X_Gypsum_Wallboard_HFM_Wet_conductivity.html",
+				"table": "HFM/Type_X_Gypsum_Wallboard_HFM_Wet_conductivity.html"
+			},
+			{
+				"display name": "Dried",
+				"graph": "HFM/Type_X_Gypsum_Wallboard_HFM_Dry_conductivity.html",
+				"table": "HFM/Type_X_Gypsum_Wallboard_HFM_Dry_conductivity.html"
+			}
+		]
+	},
+	{
+		"test name": "thermal expansion",
+		"test description": "",
+		"display name": "",
+		"nested tests": [
+			{
+				"display name": "Relative Length Change",
+				"graph": "DIL/Type_X_Gypsum_Wallboard_Relative_Length_Change.html",
+				"table": "DIL/Type_X_Gypsum_Wallboard_Relative_Length_Change.html"
+			}
+		]
+	}],
+	"derived property": [
+]
+}

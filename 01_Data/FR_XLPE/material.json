@@ -1,0 +1,51 @@
+{
+	"material": "Flame-Retardant Cross-linked Polyethylene Foam",
+	"alternate names": [
+		"FR XLPE",
+		"FR-XLPE",
+		"XLPE 2000 FR",
+		"flame-retardant polyethylene foam",
+		"foam",
+		"150_XLPE_2000_FR"
+	],
+	"material_dir": "FR_XLPE",
+	"parent material": "",
+	"component material": [],
+	"material category": [
+		"general polymer",
+		"insulation"
+	],
+	"image file": "FR_XLPE.jpg",
+	"image 600x400 file": "FR_XLPE600x400.jpg",
+	"video file": "",
+	"description": "Flame-retardant cross-linked polyethylene is a flexible polymer foam used for cushioning and insulation.",
+	"short desc": "Cross-linked polyethylene foam designated as flame retardant.",
+	"source": "Samples taken from commercially-available flame-retardant XLPE.",
+	"density": "32 kg/m<sup>3</sup> (estimated)",
+	"property scales": [
+		"milligram"
+	],
+	"measured property": [
+	{
+		"test name": "mass loss rate",
+		"test description": "Initial-mass-normalized mass loss rate [1/s] was measured in the simultaneous thermal analyzer experiments at three heating rates: 3 K/min, 10 K/min, and 30 K/min.",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Simultaneous Thermal Analyzer",
+				"graph": "STA/N2/FR_XLPE_STA_MLR.html"
+			}		]
+	}],
+	"derived property": [
+	{
+		"test name": "melting temperature and enthalpy of melting",
+		"test description": "",
+		"display name": "",
+		"table": "STA/FR_XLPE_STA_Analysis_Melting_Temp_Table.html"
+	},
+	{
+		"test name": "temperature at onset of decomposition",
+		"test description": "",
+		"display name": "",
+		"table": "STA/FR_XLPE_STA_Decomposition_Onset_Temp_Table.html"
+	}]
+}

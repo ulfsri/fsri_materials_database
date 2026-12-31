@@ -1,0 +1,44 @@
+#material,143_USG_TypeX_Paint_Backing_Paper
+#sample_name,143_USG_TypeX_Paint_Backing_Paper_R1_S1
+#identity,143_USG_TypeX_Paint_Backing_Paper_R
+#replicate,9
+#test_datetime,2026-02-05 11:07:18
+#database,Materials_Database.mdb
+#layer_materials,143_USG_TypeX_Paint_Backing_Paper
+#layer_thicknesses_mm,3.075
+#orientation,unspecified
+#operator,Luqing
+#instrument,LFA46700B-1067-L
+#coating,Graphite
+#sample_notes,
+#match_notes,
+#runsheet_row,388
+#runsheet_material,143_USG_TypeX_Paint_Backing_Paper_R1
+#runsheet_sample,1
+#runsheet_operator,Luqing
+#mass_mg,316.32
+#diameter_mm,12.67
+#thickness_mm,3.075
+#density_kg_m3,815.9027947197873
+#runsheet_notes,"Test date: Feb 5,2026"
+#specimen_basis,single layer
+#mdb_diameter_mm,12.67
+#mdb_layer_densities_g_cm3,0.816
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman)
+#model_application,no shots
+#corrections,not applied
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.
+#sta_used,no
+#dil_used,no
+#sta_source,
+#expansion_source,
+#shots,0
+#shots_used,0
+#shots_review,0
+#shots_excluded,0
+#shots_rejected,0
+#shots_failed,0
+#shots_multilayer,0
+#temperature_rows,0
+##
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE

@@ -1,0 +1,52 @@
+#material,Red_Pine,,,
+#sample_name,Red_Pine_R6_Parallel_Grain_S1,,,
+#identity,Red_Pine_R6,,,
+#replicate,11,,,
+#test_datetime,10/16/2025 9:58,,,
+#database,Materials_Database.mdb,,,
+#layer_materials,Red Pine,,,
+#layer_thicknesses_mm,2.015,,,
+#orientation,Parallel_Grain,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,,,,
+#runsheet_row,222,,,
+#runsheet_material,Red_Pine_R6,,,
+#runsheet_sample,1,,,
+#runsheet_operator,Luqing,,,
+#mass_mg,142.08,,,
+#diameter_mm,12.65,,,
+#thickness_mm,2.015,,,
+#density_kg_m3,561.0311376,,,
+#runsheet_notes,"Position C; | Test date: Oct 16,2025 | Parallel grain from RP specimen 2",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.65,,,
+#mdb_layer_densities_g_cm3,1.017,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,yes,,,
+#dil_used,no,,,
+#sta_source,Red_Pine,,,
+#expansion_source,LFA reference thickness,,,
+#shots,48,,,
+#shots_used,32,,,
+#shots_review,32,,,
+#shots_excluded,16,,,
+#shots_rejected,0,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,12,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.51174334,0.001146552,0.00023698,0.005650231
+50,0.54684669,0.001490913,0.000355698,0.007895885
+75,0.533966462,0.005083982,0.000388174,0.00881858
+100,0.492610586,0.002123873,0.000235335,0.005824581
+150,0.439261265,0.000913549,0.00013666,0.003801624
+200,0.402149603,0.000818249,0.000112197,0.003439355
+250,0.375698067,0.000713066,0.000114695,0.003739054
+300,0.353738682,0.001044447,0.000131812,0.004568752

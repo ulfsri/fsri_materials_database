@@ -1,0 +1,59 @@
+#material,147_AWC_Glu_Lam,,,
+#sample_name,147_AWC_Glu_Lam_Perp_R1_S1,,,
+#identity,147_AWC_Glu_Lam_Perp_R1,,,
+#replicate,1,,,
+#test_datetime,8/4/2026 12:18,,,
+#database,Material_database.mdb,,,
+#layer_materials,147_AWC_Glu_Lam,,,
+#layer_thicknesses_mm,2.433,,,
+#orientation,Perpendicular,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,binder line close to the center of the sample,,,
+#match_notes,Runsheet diameter differs from MDB by >0.01 mm,,,
+#runsheet_row,446,,,
+#runsheet_material,147_AWC_Glu_Lam_Perp_R1,,,
+#runsheet_sample,,,,
+#runsheet_operator,,,,
+#mass_mg,215.74,,,
+#diameter_mm,12.86,,,
+#thickness_mm,2.433,,,
+#density_kg_m3,682.6793195,,,
+#runsheet_notes,"binder line close to the center of the sample | Test date: Aug 4,2026",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.7,,,
+#mdb_layer_densities_g_cm3,0.683,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,partial,,,
+#dil_used,yes,,,
+#sta_source,147_AWC_Glu_Lam,,,
+#expansion_source,DIL 147_AWC_Glu_Lam: perpendicular,,,
+#shots,60,,,
+#shots_used,60,,,
+#shots_review,58,,,
+#shots_excluded,0,,,
+#shots_rejected,0,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,15,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.474188284,0.001643156,0.000606736,0.015667544
+50,0.508041055,0.000799811,0.000608416,0.01455672
+75,0.504594073,0.003933394,0.000593915,0.014320741
+100,0.47221518,0.000724799,0.000451423,0.011768412
+150,0.425103315,0.000329653,0.000369235,0.01081788
+200,0.385743026,0.001067733,0.000315988,0.010165344
+250,0.354255244,0.000864213,0.000221478,0.007798628
+300,0.321256671,0.001423003,0.000175534,0.006664234
+350,0.275979225,0.056909229,0.001264342,0.02641559
+400,0.134488874,0.001837006,0.000252161,0.019425498
+500,0.171779462,0.003220525,0.000327653,0.018573599
+600,0.238252877,0.003058711,0.000460019,0.01900162
+700,0.335106433,0.004392022,0.00068061,0.020332962
+800,0.593132534,0.015097118,0.001062969,0.019627001
+900,0.960012059,0.005566044,0.001742673,0.020044061

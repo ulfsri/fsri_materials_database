@@ -1,0 +1,59 @@
+#material,143_USG_TypeX_Backing_Paper
+#sample_name,143_USG_TypeX_Backing_Paper_R3_S2
+#identity,143_USG_TypeX_Backing_Paper_R3
+#replicate,6
+#test_datetime,2026-01-30 11:30:50
+#database,Materials_Database.mdb
+#layer_materials,143_USG_TypeX_Backing_Paper
+#layer_thicknesses_mm,3.384
+#orientation,unspecified
+#operator,Luqing
+#instrument,LFA46700B-1067-L
+#coating,Graphite
+#sample_notes,
+#match_notes,Runsheet row 385 notes lost R3 metadata
+#runsheet_row,
+#runsheet_material,
+#runsheet_sample,
+#runsheet_operator,
+#mass_mg,
+#diameter_mm,
+#thickness_mm,
+#density_kg_m3,
+#runsheet_notes,
+#specimen_basis,single layer
+#mdb_diameter_mm,12.65
+#mdb_layer_densities_g_cm3,0.718
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman)
+#model_application,finite pulse; linear preflash baseline; face and rim losses
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2."
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.
+#sta_used,no
+#dil_used,yes
+#sta_source,
+#expansion_source,DIL 143_USG_TypeX_Backing_Paper:unspecified
+#shots,60
+#shots_used,60
+#shots_review,60
+#shots_excluded,0
+#shots_rejected,0
+#shots_failed,0
+#shots_multilayer,0
+#temperature_rows,15
+##
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25.0,0.27505657247975,0.0024873889078503553,0.00029339233918573935,0.0127664721536
+50.0,0.2582500306165,0.001814533037869871,0.00016154956831937562,0.0074932427678325
+75.0,0.24672540840825,0.0018277237979722875,9.709033054130229e-05,0.0047238575282124995
+100.0,0.23829085412025,0.011974793777086422,0.00021606323630722285,0.008606106392775
+150.0,0.3211221256865,0.08025687040907331,0.00044263236048506935,0.017833491424275
+200.0,0.205617714033,0.00491346290013679,0.00013569574339193186,0.0067836838829925
+250.0,0.1859444578935,0.000984579532588948,0.00012195338552636283,0.006273692888865
+300.0,0.17856701617725002,0.002137937486042322,0.00019341330927382023,0.0102918716802775
+350.0,0.19638570237775,0.04209065731868668,0.0012228580108453063,0.0441607188511375
+400.0,0.22364662701225,0.02584008461353006,0.000748510270507359,0.025569298253875
+500.0,0.19692448746725,0.0016462044404378408,0.0001967830105498372,0.0078060944612775
+600.0,0.20213993303725,0.0035109759549447014,0.0003025750912317531,0.010845680744945
+700.0,0.2105997184135,0.00661978925942461,0.0005202341677786433,0.017282115640445
+800.0,0.255699381215,0.014039338930684382,0.0010103678826861515,0.0243384853264025
+900.0,0.374821573237,0.00894016855428102,0.0006543183948326656,0.017869410953075

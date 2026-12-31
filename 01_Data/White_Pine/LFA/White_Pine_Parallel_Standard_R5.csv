@@ -1,0 +1,54 @@
+#material,White_Pine,,,
+#sample_name,White_Pine_R3_Parallel_Grain_S1,,,
+#identity,White_Pine_R3,,,
+#replicate,5,,,
+#test_datetime,10/3/2025 10:02,,,
+#database,Materials_Database.mdb,,,
+#layer_materials,White Pine,,,
+#layer_thicknesses_mm,1.885,,,
+#orientation,Parallel_Grain,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,,,,
+#runsheet_row,204,,,
+#runsheet_material,White_Pine_R3,,,
+#runsheet_sample,1,,,
+#runsheet_operator,Luqing,,,
+#mass_mg,91.24,,,
+#diameter_mm,12.68,,,
+#thickness_mm,1.885,,,
+#density_kg_m3,383.305926,,,
+#runsheet_notes,"Position C; | Test date: Oct 3,2025 | Grain orientation: parellel | in terms of laser pluse direction",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.68,,,
+#mdb_layer_densities_g_cm3,0.401,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,yes,,,
+#dil_used,yes,,,
+#sta_source,White_Pine,,,
+#expansion_source,DIL White_Pine: parallel,,,
+#shots,48,,,
+#shots_used,40,,,
+#shots_review,25,,,
+#shots_excluded,8,,,
+#shots_rejected,0,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,12,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.500514563,0.002123224,0.000293205,0.007147755
+50,0.545130465,0.011754996,0.000400306,0.008866364
+75,0.482702171,0.003681419,0.000305747,0.00773922
+100,0.442396079,0.001087854,0.000168047,0.004641746
+150,0.39449804,0.000204269,8.71E-05,0.002691187
+200,0.356069441,0.001941008,9.19E-05,0.003121893
+250,0.338056318,0.002455054,7.41E-05,0.002654039
+300,0.323130406,0.001420019,7.07E-05,0.002618857
+350,0.278097413,0.000790878,0.000102163,0.00425312
+400,0.227813977,0.004980654,0.000319983,0.014967829

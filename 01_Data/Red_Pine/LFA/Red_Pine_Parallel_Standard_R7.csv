@@ -1,0 +1,53 @@
+#material,Red_Pine,,,
+#sample_name,Red_Pine_R4_Parallel_Grain_S1,,,
+#identity,Red_Pine_R4,,,
+#replicate,7,,,
+#test_datetime,10/14/2025 17:09,,,
+#database,Materials_Database.mdb,,,
+#layer_materials,Red Pine,,,
+#layer_thicknesses_mm,2.013,,,
+#orientation,Parallel_Grain,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,Runsheet diameter differs from MDB by >0.01 mm,,,
+#runsheet_row,218,,,
+#runsheet_material,Red_Pine_R4,,,
+#runsheet_sample,1,,,
+#runsheet_operator,Luqing,,,
+#mass_mg,147.18,,,
+#diameter_mm,12.72,,,
+#thickness_mm,2.013,,,
+#density_kg_m3,575.3616613,,,
+#runsheet_notes,"Position C; | Test date: Oct 14,2025 | Parallel grain from RP specimen 2",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.7,,,
+#mdb_layer_densities_g_cm3,1.017,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,yes,,,
+#dil_used,no,,,
+#sta_source,Red_Pine,,,
+#expansion_source,LFA reference thickness,,,
+#shots,48,,,
+#shots_used,34,,,
+#shots_review,22,,,
+#shots_excluded,14,,,
+#shots_rejected,0,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,12,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.454447005,0.00124066,0.000207691,0.005547076
+50,0.488970218,0.001294745,0.000236972,0.005827774
+75,0.481130066,0.005294959,0.000275587,0.006885599
+100,0.447324338,0.001195735,0.000177926,0.004846206
+150,0.401308804,0.000226627,9.36E-05,0.002879385
+200,0.365855749,0.000767589,8.95E-05,0.002994078
+250,0.344517144,0.00163271,6.79E-05,0.00242438
+300,0.321960727,0.002173349,7.22E-05,0.002744879
+350,0.279063854,0.016094506,0.000397184,0.011840635

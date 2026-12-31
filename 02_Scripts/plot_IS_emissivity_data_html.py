@@ -11,7 +11,10 @@
 #      Tables: Panel Emissivity                                         #
 # ********************************************************************* #
 
-import glob
+from incremental_plots import legacy_plots
+
+plots = legacy_plots(__file__, "IS", dependencies=["material_plots.py"], website=True)
+
 import os
 import numpy as np
 import matplotlib.pylab as plt
@@ -21,12 +24,7 @@ import matplotlib.pyplot as plt
 import re
 from scipy import integrate
 import plotly.graph_objects as go
-import git
-
-plot_all = True
-
-if not plot_all: 
-    print('plot_all is set to False, so any materials with existing html output files will be skipped')
+from material_plots import specimen_qualifiers
 
 h = 6.62607015e-34 # J-s (Planck's Constant)
 c = 299702547 # m/s (speed of light in air)
@@ -36,25 +34,13 @@ sig = 5.67e-8 # W/m2K4
 data_dir = '../01_Data/'
 save_dir = '../03_Charts/'
 
-# initialize material status dataframe
-if os.path.isfile('Utilities/material_status.csv'):
-    mat_status_df = pd.read_csv('Utilities/material_status.csv', index_col = 'material')
-else:
-    mat_status_df = pd.DataFrame(columns = ['Wet_cp', 'Dry_cp', 'Wet_k', 'Dry_k', 'STA_MLR', 'CONE_MLR_25', 'CONE_MLR_50', 'CONE_MLR_75', 'CONE_HRRPUA_25', 'CONE_HRRPUA_50', 'CONE_HRRPUA_75', 'CO_Yield', 'MCC_HRR', 'Soot_Yield', 'MCC_HoC', 'Cone_HoC', 'HoR', 'HoG', 'MCC_Ign_Temp', 'Melting_Temp', 'Emissivity', 'Full_JSON', "Picture"])
-
-    for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=str.lower):
-        if os.path.isdir(f'{data_dir}/{d}'):
-            material = d
-
-            r = np.empty((23, ))
-            r[:] = np.nan
-            mat_status_df.loc[material, :] = r
-    mat_status_df.fillna(False, inplace=True)
-
-def plot_mean_data(df):
-	fig.add_trace(go.Scatter(x=df.index, y=df['Emissivity'],error_y=dict(type='data', array=2*df['Std. Dev.']),mode='markers',name='Mean', marker=dict(color='blue', size=8)))
-
-	return()
+def plot_mean_data(df, label, multiple):
+	errors = dict(type='data', array=2*df['Std. Dev.']) if df['Std. Dev.'].notna().any() else None
+	fig.add_trace(go.Scatter(
+		x=df.index, y=df['Emissivity'], error_y=errors, name=label,
+		mode='lines+markers' if multiple else 'markers',
+		marker=dict(color=None if multiple else 'blue', size=8),
+	))
 
 def reindex_data(data, min_x, max_x, dx):
 	data = data.reindex(data.index.union(np.arange(min_x, max_x+dx, dx)))
@@ -72,10 +58,7 @@ def format_and_save_plot(file_loc,material):
 	# fig.update_layout(autosize=False, width=513, height=450,margin=dict(l=25,r=25,b=40,t=40,pad=4))
 	fig.update_layout(margin=dict(l=25,r=25,b=40,t=40,pad=4))
 
-	#Get github hash to display on graph
-	repo = git.Repo(search_parent_directories=True)
-	sha = repo.head.commit.hexsha
-	short_sha = repo.git.rev_parse(sha, short=True)
+	short_sha = plots.version
 
 	fig.add_annotation(dict(font=dict(color='black',size=15),
 										x=1,
@@ -154,27 +137,25 @@ def lsqfity(X, Y):
 
 t_range = np.linspace(600,2000,8)
 
-for material in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=str.lower):
-	trans_sample_df = pd.DataFrame()
-	trans_trap_df = pd.DataFrame()
-	sample_df = pd.DataFrame()
-	trap_df = pd.DataFrame()
-	if os.path.isdir(f'{data_dir}{material}/FTIR/IS'):
-		# if material != 'MDF': continue
-		if not plot_all:
-			if mat_status_df.loc[material, 'Emissivity']: 
-				# print(f'Skipping {material} Cone --- plot_all is False and output charts exist')
-				continue
-
-		print(material + ' FTIR IS')
-		fid_list = list(glob.iglob(f'{data_dir}{material}/FTIR/IS/*.dpt')) 
+def emissivity_groups(material, paths):
+	groups = {}
+	for path in paths:
+		label = ', '.join(specimen_qualifiers(path))
+		groups.setdefault(label, []).append(path)
+	for label, fid_list in sorted(groups.items()):
+		label = label or (material.replace('_', ' ') if len(groups) > 1 else 'Mean')
+		trans_sample_df = pd.DataFrame()
+		trans_trap_df = pd.DataFrame()
+		sample_df = pd.DataFrame()
+		trap_df = pd.DataFrame()
+		abs_coeff = None
 		fid_list_trans = [i for i in fid_list if 'Trans' in i]
 		fid_list_ref = [i for i in fid_list if 'Trans' not in i]
 		if fid_list_trans:
 			thickness_list = []
 			for f in sorted(fid_list_trans):
-				rep = f.split('_')[-1].split('.dpt')[0]
-				r = re.compile('\d\.\d*')
+				rep = os.path.basename(f)
+				r = re.compile(r'\d\.\d*')
 				thickness = list(filter(r.match, f.split('_')))[0]
 				thickness_list.append(thickness)
 				temp_df = pd.read_csv(f, index_col = 0, header=None, names=['wavenumber', 'transmittance'])
@@ -199,7 +180,8 @@ for material in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")
 			th_list = []
 			for d in sorted(set(thickness_list)):
 				th_list.append(d)
-				mean_trans[d] = trans_sample_df.filter(axis = 'columns', regex = d).mean(axis = 'columns') - trans_trap_df.filter(axis = 'columns', regex = d).mean(axis='columns') # correct for light trap background
+				pattern = '^' + re.escape(d) + '_'
+				mean_trans[d] = trans_sample_df.filter(regex=pattern).mean(axis=1) - trans_trap_df.filter(regex=pattern).mean(axis=1)
 			mean_trans['wavelength'] = 10000000/mean_trans.index
 			mean_trans.set_index('wavelength', inplace=True)
 			mean_trans = reindex_data(mean_trans, math.ceil(min(mean_trans.index)), math.floor(max(mean_trans.index))-10, 10)
@@ -220,7 +202,7 @@ for material in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")
 
 		for f in sorted(fid_list_ref):
 			if '_S_' in f:
-				rep = f.split('.dpt')[0].split('_')[-1]
+				rep = os.path.basename(f)
 				temp_df = pd.read_csv(f, index_col = 0, header=None, names=['wavenumber', 'reflectivity'])
 				min_x = math.ceil(min(temp_df.index))
 				max_x = math.floor(max(temp_df.index))
@@ -232,7 +214,7 @@ for material in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")
 				else:
 					sample_df[rep] = temp_df
 			elif '_T_' in f:
-				rep = f.split('.dpt')[0].split('_')[-1]
+				rep = os.path.basename(f)
 				temp_df = pd.read_csv(f, index_col = 0, header=None, names=['wavenumber', 'reflectivity'])
 				min_x = math.ceil(min(temp_df.index))
 				max_x = math.floor(max(temp_df.index))
@@ -247,9 +229,10 @@ for material in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")
 				continue
 
 		if sample_df.empty or trap_df.empty:
-			print('\t-- skipping: empty data file')
+			print(f'\t-- skipping {material} {label}: missing sample or trap spectra')
 			continue
 		else:
+			has_replicates = min(sample_df.shape[1], trap_df.shape[1]) >= 2
 			sample_df = sample_df.rename_axis('wavenumber')
 			trap_df = trap_df.rename_axis('wavenumber')
 			sample_df['Mean'] = sample_df.mean(axis=1)
@@ -287,7 +270,6 @@ for material in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")
 				abs_coeff['Source Temperature [K]'] = abs_coeff.index
 				abs_coeff = abs_coeff[['Source Temperature [K]', 'Absorption Coefficient (1/m)', 'Std. Dev.']]
 				abs_coeff = abs_coeff.round(1)
-				abs_coeff.to_html(f'{data_dir}{material}/FTIR/IS/{material}_Absorption_Coefficient.html', index=False, border=0)
 
 			else:
 				mean_trans_d = pd.DataFrame(index = mean_reflect.index, columns = ['transmittance'], data = np.zeros(len(mean_reflect.index)))
@@ -323,22 +305,34 @@ for material in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")
 			ref_data['Std. Dev.'] = ref_data['Std. Dev.'].round(3)
 
 			ref_data.index.rename('Source Temperature [K]', inplace=True)
-			ref_data = ref_data.reset_index()
-			ref_data.to_html(f'{data_dir}{material}/FTIR/IS/{material}_Emissivity.html', index=False,border=0)
-			
-			fig = go.Figure()
-			ref_data.set_index('Source Temperature [K]', inplace=True)
-			plot_mean_data(ref_data)
+			if not has_replicates:
+				ref_data['Std. Dev.'] = np.nan
+			yield label, ref_data, abs_coeff
 
-			plot_dir = f'../03_Charts/{material}/FTIR/IS/'
 
-			if not os.path.exists(plot_dir):
-				os.makedirs(plot_dir)
+for job in plots.jobs:
+	material = job.material
+	folder = f'{data_dir}{material}/FTIR/IS'
+	print(material + ' FTIR IS')
+	results = list(emissivity_groups(material, (path.as_posix() for path in job.paths)))
+	if not results:
+		continue
+	fig = go.Figure()
+	tables = {'Emissivity': [], 'Absorption_Coefficient': []}
+	for label, ref_data, abs_coeff in results:
+		plot_mean_data(ref_data, label, len(results) > 1)
+		for name, frame in [('Emissivity', ref_data.reset_index()), ('Absorption_Coefficient', abs_coeff)]:
+			if frame is not None:
+				if label != 'Mean':
+					frame.insert(0, 'Specimen', label)
+				tables[name].append(frame)
+	for name, frames in tables.items():
+		if frames:
+			pd.concat(frames).to_html(job.output(f'{folder}/{material}_{name}.html'), index=False, border=0, na_rep='N/A')
+	plot_dir = f'{save_dir}{material}/FTIR/IS'
+	os.makedirs(plot_dir, exist_ok=True)
+	format_and_save_plot(job.output(f'{plot_dir}/{material}_Emissivity.html'), material)
+	job.complete('Emissivity')
 
-			# print('Plotting Chart')
-			format_and_save_plot(f'{plot_dir}{material}_Emissivity.html',material)
-			mat_status_df.loc[material, 'Emissivity'] = True
-			print(material, mat_status_df.loc[material, 'Emissivity'])
-
-mat_status_df.to_csv('Utilities/material_status.csv', index_label = 'material')
+plots.save_status()
 print()

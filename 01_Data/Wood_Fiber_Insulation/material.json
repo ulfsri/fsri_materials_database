@@ -1,0 +1,73 @@
+{
+	"material": "Wood Fiber Insulation",
+	"alternate names": [
+		"wood fiber batt",
+		"wood fibre insulation",
+		"wood fiber batting",
+		"TimberBatt",
+		"116_TimberHP_Batting"
+	],
+	"material_dir": "Wood_Fiber_Insulation",
+	"parent material": "",
+	"component material": [],
+	"material category": [
+		"insulation",
+		"cellulosic materials"
+	],
+	"image file": "Wood_Fiber_Insulation.jpg",
+	"image 600x400 file": "Wood_Fiber_Insulation600x400.jpg",
+	"video file": "",
+	"description": "Wood fiber insulation consists of wood fibers formed into flexible batts.",
+	"short desc": "Flexible insulation batts made from wood fibers.",
+	"source": "Samples taken from commercially available wood fiber insulation batts.",
+	"density": "40 kg/m<sup>3</sup>",
+	"property scales": [
+		"milligram",
+		"bench scale"
+	],
+	"measured property": [
+	{
+		"test name": "thermal conductivity",
+		"test description": "",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Unconditioned",
+				"graph": "HFM/Wood_Fiber_Insulation_HFM_Wet_conductivity.html",
+				"table": "HFM/Wood_Fiber_Insulation_HFM_Wet_conductivity.html"
+			},
+			{
+				"display name": "Dried",
+				"graph": "HFM/Wood_Fiber_Insulation_HFM_Dry_conductivity.html",
+				"table": "HFM/Wood_Fiber_Insulation_HFM_Dry_conductivity.html"
+			}
+		]
+	},
+	{
+		"test name": "mass loss rate",
+		"test description": "Initial-mass-normalized mass loss rate [1/s] was measured in the simultaneous thermal analyzer experiments at three heating rates: 3 K/min, 10 K/min, and 30 K/min.",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Simultaneous Thermal Analyzer",
+				"graph": "STA/N2/Wood_Fiber_Insulation_STA_MLR.html"
+			}		]
+	}],
+	"derived property": [
+	{
+		"test name": "apparent specific heat capacity",
+		"test description": "",
+		"display name": "",
+		"graph": "STA/N2/Wood_Fiber_Insulation_STA_Cp_10K_min.html"
+	},
+	{
+		"test name": "melting temperature and enthalpy of melting",
+		"test description": "",
+		"display name": "",
+		"table": "STA/Wood_Fiber_Insulation_STA_Analysis_Melting_Temp_Table.html"
+	},
+	{
+		"test name": "temperature at onset of decomposition",
+		"test description": "",
+		"display name": "",
+		"table": "STA/Wood_Fiber_Insulation_STA_Decomposition_Onset_Temp_Table.html"
+	}]
+}

@@ -1,0 +1,97 @@
+{
+	"material": "Red Pine",
+	"alternate names": [
+		"red pine lumber",
+		"red pine wood",
+		"pine lumber",
+		"132_Red_Pine"
+	],
+	"material_dir": "Red_Pine",
+	"parent material": "",
+	"component material": [],
+	"material category": [
+		"structural",
+		"cellulosic materials"
+	],
+	"image file": "Red_Pine.jpg",
+	"image 600x400 file": "Red_Pine600x400.jpg",
+	"video file": "",
+	"description": "Red pine is a softwood used for dimensional lumber, posts, and poles.",
+	"short desc": "Red pine is a softwood used for lumber and poles.",
+	"source": "Samples cut from red pine wood sourced from Eastern United States.",
+	"density": "572 kg/m<sup>3</sup>",
+	"property scales": [
+		"milligram",
+		"bench scale"
+	],
+	"measured property": [
+	{
+		"test name": "thermal diffusivity",
+		"test description": "",
+		"display name": "",
+		"graph": "LFA/Red_Pine_Thermal_Diffusivity.html",
+		"table": "LFA/Red_Pine_Thermal_Diffusivity.html"
+	},
+	{
+		"test name": "mass loss rate",
+		"test description": "",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Simultaneous Thermal Analyzer",
+				"graph": "STA/N2/Red_Pine_STA_MLR.html"
+			},
+			{
+				"display name": "Cone Calorimeter: 25 kW/m<sup>2</sup>",
+				"graph": "Cone/Red_Pine_Cone_MLR_25.html"
+			},
+			{
+				"display name": "Cone Calorimeter: 50 kW/m<sup>2</sup>",
+				"graph": "Cone/Red_Pine_Cone_MLR_50.html"
+			},
+			{
+				"display name": "Cone Calorimeter: 75 kW/m<sup>2</sup>",
+				"graph": "Cone/Red_Pine_Cone_MLR_75.html"
+			}
+		]
+	},
+	{
+		"test name": "heat release rate per unit area",
+		"test description": "",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Cone Calorimeter: 25 kW/m<sup>2</sup>",
+				"graph": "Cone/Red_Pine_Cone_HRRPUA_25.html",
+				"table": "Cone/Red_Pine_Cone_Analysis_HRRPUA_Table_25.html"
+			},
+			{
+				"display name": "Cone Calorimeter: 50 kW/m<sup>2</sup>",
+				"graph": "Cone/Red_Pine_Cone_HRRPUA_50.html",
+				"table": "Cone/Red_Pine_Cone_Analysis_HRRPUA_Table_50.html"
+			},
+			{
+				"display name": "Cone Calorimeter: 75 kW/m<sup>2</sup>",
+				"graph": "Cone/Red_Pine_Cone_HRRPUA_75.html",
+				"table": "Cone/Red_Pine_Cone_Analysis_HRRPUA_Table_75.html"
+			}
+		]
+	},
+	{
+		"test name": "carbon monoxide yield",
+		"test description": "",
+		"display name": "",
+		"table": "Cone/Red_Pine_Cone_Analysis_CO_Table.html"
+	}],
+	"derived property": [
+	{
+		"test name": "apparent specific heat capacity",
+		"test description": "",
+		"display name": "",
+		"graph": "STA/N2/Red_Pine_STA_Cp_10K_min.html"
+	},
+	{
+		"test name": "temperature at onset of decomposition",
+		"test description": "",
+		"display name": "",
+		"table": "STA/Red_Pine_STA_Decomposition_Onset_Temp_Table.html"
+	}]
+}

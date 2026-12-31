@@ -1,0 +1,54 @@
+#material,Red_Pine,,,
+#sample_name,Red_Pine_R2_Normal_Grain_S1,,,
+#identity,Red_Pine_R2,,,
+#replicate,3,,,
+#test_datetime,10/13/2025 11:00,,,
+#database,Materials_Database.mdb,,,
+#layer_materials,Red Pine,,,
+#layer_thicknesses_mm,0.956,,,
+#orientation,Normal_Grain,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,,,,
+#runsheet_row,214,,,
+#runsheet_material,Red_Pine_R2,,,
+#runsheet_sample,1,,,
+#runsheet_operator,Luqing,,,
+#mass_mg,78.93,,,
+#diameter_mm,12.65,,,
+#thickness_mm,0.956,,,
+#density_kg_m3,656.9212009,,,
+#runsheet_notes,"Position C; | Test date: Oct 13,2025 | Normal grain from RP specimen 1",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.65,,,
+#mdb_layer_densities_g_cm3,1.017,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,yes,,,
+#dil_used,no,,,
+#sta_source,Red_Pine,,,
+#expansion_source,LFA reference thickness,,,
+#shots,48,,,
+#shots_used,40,,,
+#shots_review,40,,,
+#shots_excluded,8,,,
+#shots_rejected,0,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,12,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.136143975,0.000679064,0.000124284,0.011251235
+50,0.142156752,0.000997074,0.000130513,0.01128568
+75,0.144445555,0.000309896,0.000136769,0.011624436
+100,0.141268541,5.00E-05,0.00013375,0.01166226
+150,0.132859517,0.000122187,0.000119613,0.011171265
+200,0.125803837,0.000280078,0.000109584,0.010869254
+250,0.12089274,0.000393675,0.000101473,0.010511357
+300,0.119272127,0.001292902,9.20E-05,0.009679007
+350,0.133198145,0.002721409,0.000107327,0.009831495
+400,0.198641307,0.003152679,0.000175519,0.010612992

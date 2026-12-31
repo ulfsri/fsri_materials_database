@@ -1,0 +1,50 @@
+#material,Douglas_Fir
+#sample_name,DF
+#identity,Douglas Fir
+#replicate,6
+#test_datetime,2024-01-13 18:05:24
+#database,Materials_Database.mdb
+#layer_materials,Douglas Fir
+#layer_thicknesses_mm,1.197
+#orientation,unspecified
+#operator,Grayson
+#instrument,LFA46700B-1067-L
+#coating,Graphite
+#sample_notes,Sample #2
+#match_notes,
+#runsheet_row,11
+#runsheet_material,Douglas Fir
+#runsheet_sample,2
+#runsheet_operator,Grayson
+#mass_mg,70.43
+#diameter_mm,12.6675
+#thickness_mm,1.197
+#density_kg_m3,466.8655523249343
+#runsheet_notes,"Mass after coating: 71.44 mg, slightly scratched coating before test, after test mass: 70.96 mg"
+#specimen_basis,single layer
+#mdb_diameter_mm,12.67
+#mdb_layer_densities_g_cm3,0.455
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman)
+#model_application,finite pulse; linear preflash baseline; face and rim losses
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2."
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.
+#sta_used,no
+#dil_used,yes
+#sta_source,
+#expansion_source,DIL Douglas_Fir: unspecified
+#shots,18
+#shots_used,18
+#shots_review,18
+#shots_excluded,0
+#shots_rejected,0
+#shots_failed,0
+#shots_multilayer,0
+#temperature_rows,6
+##
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25.0,0.157182205739,0.00018543057098064963,0.00016394181704166446,0.011265637300966667
+50.0,0.15219269510766667,0.00012523010139407761,0.00015265586844506076,0.010869864291866666
+75.0,0.14736838990933335,0.00016946887591453666,0.00014468965160670467,0.010669563746866666
+100.0,0.142700329657,6.352691744441426e-05,0.00013665196919825125,0.0104279938211
+125.0,0.13688348576433332,0.0009285713789947592,0.00013660834365075868,0.010812188036133333
+150.0,0.13234701757833334,0.00012936586280277992,0.00013084348803776196,0.010710964136399999

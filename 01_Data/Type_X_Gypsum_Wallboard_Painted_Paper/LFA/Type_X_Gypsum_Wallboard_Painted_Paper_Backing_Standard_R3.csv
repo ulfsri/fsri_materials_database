@@ -1,0 +1,60 @@
+#material,143_USG_TypeX_Paint_Backing_Paper
+#sample_name,143_USG_TypeX_Paint_BackingPaper_R2_S1
+#identity,143_USG_TypeX_Paint_BackingPaper_R2
+#replicate,3
+#test_datetime,2026-02-06 10:58:47
+#database,Materials_Database.mdb
+#layer_materials,143_USG_TypeX_Paint_Backing_Paper
+#layer_thicknesses_mm,3.111
+#orientation,unspecified
+#operator,Luqing
+#instrument,LFA46700B-1067-L
+#coating,Graphite
+#sample_notes,
+#match_notes,
+#runsheet_row,390
+#runsheet_material,143_USG_TypeX_Paint_Backing_Paper_R2
+#runsheet_sample,1
+#runsheet_operator,Luqing
+#mass_mg,347.51
+#diameter_mm,12.7
+#thickness_mm,3.111
+#density_kg_m3,881.7997513795353
+#runsheet_notes,"Test date: Feb 6,2026"
+#specimen_basis,single layer
+#mdb_diameter_mm,12.7
+#mdb_layer_densities_g_cm3,0.816
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman)
+#model_application,finite pulse; linear preflash baseline; face and rim losses
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2."
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.
+#sta_used,no
+#dil_used,no
+#sta_source,
+#expansion_source,LFA reference thickness
+#shots,64
+#shots_used,59
+#shots_review,59
+#shots_excluded,5
+#shots_rejected,0
+#shots_failed,0
+#shots_multilayer,0
+#temperature_rows,16
+##
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25.0,0.28895392097600003,0.008117136083584086,0.00036645463532903406,0.015090412230875
+50.0,0.26620058061925,0.0023277398574345623,0.0002028124507012368,0.00916705123297
+75.0,0.25167486381299997,0.0022709803720509696,0.0001486977220396393,0.0071312123751225
+100.0,0.24334784942525,0.00752145800343419,0.00013386283168674085,0.00604071268134
+150.0,0.28616122132675004,0.05571210283553489,0.0023615888709695066,0.0628177159095
+200.0,0.19914834821299998,0.0011189286944925806,0.00014876097448819273,0.008416460030455
+250.0,0.179648750031,0.002437897515362402,6.530212642346934e-05,0.00373633859183
+300.0,0.1767616520145,0.003005160823470781,9.949769069993237e-05,0.0054778124510925005
+350.0,0.187698423704,0.006108773117598601,0.00012834029670037044,0.0063918776672175
+400.0,0.187664591321,0.0029506352014853666,9.618028733007037e-05,0.00445912506078
+500.0,0.28043667824925,0.009145210668558513,0.00102974276749571,0.040052028311275
+600.0,0.19303013630725,0.003979315529715396,0.00016935398928487463,0.006779728898795
+700.0,0.2075409455685,0.007120143702136352,0.0005535763130107564,0.015812336439445
+800.0,0.2911487737795,0.00879450943339727,0.00040613078008870613,0.01059331631359
+900.0,0.366669404433,0.0040346657685616134,0.0007475263683213799,0.014913694146766666
+1200.0,,,,

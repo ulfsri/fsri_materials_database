@@ -4,19 +4,24 @@
 
 # ***************************** Usage Notes *************************** #
 # - Script outputs as a function of temperature and heating rate        #
-#   -  HTML Graphs dir: /03_Charts/{Material}/N2                        #
+#   -  HTML Graphs dir: /03_Charts/{Material}/STA/N2                    #
 #      Graphs: Apparent Heat Capacity, DSC Derivative, Heat Flow Rate,  #
-#      Normalized Mass, Normalized Mass Loss Rate                       #
+#      Normalized Mass, Normalized Mass Loss Rate, and a separate        #
+#      apparent specific heat capacity graph at 10 K/min               #
 #                                                                       #
-#      HTML Tables dir: /01_Data/{Material}/                            #
-#      Tables: Melting Temperature Table                                #
+#      HTML Tables dir: /01_Data/{Material}/STA                         #
+#      Tables: Decomposition Onset and optional Melting Temperature     #
 # ********************************************************************* #
 
 # --------------- #
 # Import Packages #
 # --------------- #
-import os
-import glob
+from incremental_plots import legacy_plots
+from Utilities import sta_paths
+
+plots = legacy_plots(__file__, "STA", dependencies=[sta_paths.__file__])
+
+from itertools import groupby
 import numpy as np
 import pandas as pd
 import math
@@ -26,7 +31,6 @@ from scipy.signal import find_peaks
 from scipy import integrate
 from scipy.interpolate import make_smoothing_spline
 import plotly.graph_objects as go
-import git
 from pybaselines import Baseline, utils
 
 def apply_savgol_filter(raw_data, deriv=0):
@@ -50,45 +54,43 @@ def smooth(y, window=51, poly=3):
         window += 1
     return savgol_filter(y, window, poly)
 
-def plot_mean_data(df):
+def plot_mean_data(df, quantity, *, heating_rate=None):
 
-    hr_dict = {'3K_min':'red', '10K_min':'green', '30K_min':'blue'}
+    hr_dict = {'3K_min':'red', '5K_min':'purple', '10K_min':'green', '20K_min':'orange',
+               '30K_min':'blue', '40K_min':'teal'}
 
-    for i in hr_dict.keys():
-        try:
-            mean_df = df.filter(regex = 'mean')
-            mean_hr_df_temp = mean_df.filter(regex = i)
-            mean_hr_df = mean_hr_df_temp.dropna(axis = 'index')
-            std_df = df.filter(regex = 'std')
-            std_hr_df_temp = std_df.filter(regex = i)
-            std_hr_df = std_hr_df_temp.dropna(axis = 'index')
-
-            y_upper = mean_hr_df.iloc[:,0] + 2*std_hr_df.iloc[:,0]
-            y_lower = mean_hr_df.iloc[:,0] - 2*std_hr_df.iloc[:,0]
-
-            i_str = i.replace('_','/')
-
-            fig.add_trace(go.Scatter(x=mean_hr_df.index, y=mean_hr_df.iloc[:,0], marker=dict(color=hr_dict[i], size=8),name=i_str))
-            fig.add_trace(go.Scatter(x=y_lower.index,y=y_lower,fill=None, mode='lines', line_color= hr_dict[i], hoveron='points',name='-2'+ "\u03C3"))
-            fig.add_trace(go.Scatter(x=y_upper.index,y=y_upper,
-                fill='tonexty',hoveron='points',line_color=hr_dict[i],mode='lines',opacity=0.25,name='+2'+ "\u03C3"))
-        except:
+    fig = go.Figure()
+    for rate, color in hr_dict.items():
+        if heating_rate is not None and rate != heating_rate:
             continue
-    return()
+        prefix = f'{quantity} {rate}'
+        if f'{prefix} mean' not in df:
+            continue
+        mean = df[f'{prefix} mean'].dropna()
+        if mean.empty:
+            continue
+        std = df[f'{prefix} std'].dropna()
+        y_upper = mean + 2*std
+        y_lower = mean - 2*std
 
-def format_and_save_plot(inc, file_loc):
-    axis_dict = {'Mass': 'Normalized Mass', 'MLR': 'Normalized MLR (1/s)', 'Flow': 'Heat Flow Rate (W/g)', 'Cp': 'Apparent Heat Capacity (J/g-K)', 'd': 'DSC Derivative (W/g-K)'}
-    keyword = file_loc.split('.html')[0].split('_')[-1]
+        fig.add_trace(go.Scatter(x=mean.index, y=mean, marker=dict(color=color, size=8), name=rate.replace('_', '/')))
+        fig.add_trace(go.Scatter(x=y_lower.index, y=y_lower, fill=None, mode='lines', line_color=color,
+                                 hoveron='points', name='-2\u03C3'))
+        fig.add_trace(go.Scatter(x=y_upper.index, y=y_upper, fill='tonexty', hoveron='points', line_color=color,
+                                 mode='lines', opacity=0.25, name='+2\u03C3'))
+    return fig
+
+def format_and_save_plot(fig, keyword, file_loc):
+    axis_dict = {'Mass': 'Normalized Mass', 'MLR': 'Normalized MLR (1/s)', 'Heat_Flow': 'Heat Flow Rate (W/g)',
+                 'Cp': 'Apparent Heat Capacity (J/g-K)', 'd': 'DSC Derivative (W/g-K)',
+                 'Cp_10K_min': 'Apparent Specific Heat Capacity (J/(g K))'}
 
     fig.update_layout(xaxis_title='Temperature (&deg;C)', font=dict(size=18))
     fig.update_layout(yaxis_title=axis_dict[keyword])
     # fig.update_layout(autosize=False, width=513, height=450,margin=dict(l=25,r=25,b=40,t=40,pad=4))
     fig.update_layout(margin=dict(l=25,r=25,b=40,t=40,pad=4))
 
-    #Get github hash to display on graph
-    repo = git.Repo(search_parent_directories=True)
-    sha = repo.head.commit.hexsha
-    short_sha = repo.git.rev_parse(sha, short=True)
+    short_sha = plots.version
 
     fig.add_annotation(dict(font=dict(color='black',size=15),
                                         x=1,
@@ -341,17 +343,18 @@ plot_dict = {'Normalized Mass':'Mass', 'Normalized MLR':'MLR', 'Heat Flow Rate':
 mlr_threshold = 0.05
 mass_threshold = 0.02
 
-for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=str.lower):
-    material = d
+for job in plots.jobs:
+    material = job.material
+    sta_dir = sta_paths.directory(data_dir, material)
     melt_temp = []
     melt_onset = []
     melt_enth = []
 
-    if os.path.isdir(f'{data_dir}{d}/STA/'):
+    if sta_dir.is_dir():
         print(material + ' STA')
         plot_data_df = pd.DataFrame()
         onset_df= pd.DataFrame()
-        for d_ in os.scandir(f'{data_dir}{d}/STA/N2/'):
+        for HR, files in groupby(job.paths, key=lambda p: p.parent.name):
             data_df = pd.DataFrame()
             reduced_df = pd.DataFrame()
 
@@ -359,15 +362,12 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
             return_temp_list = []
             onset_mlr_list = []
             onset_nmass_list = []
-            HR = d_.path.split('/')[-1]
-            for f in sorted(glob.iglob(f'{d_.path}/*.csv')):
-                if 'Meta' in f:
+            for f in files:
+                if 'Meta' in f.name:
                     continue
                 else:
                     # import data for each test
-                    fid = f.split('/')[-1]
-                    fid_meta = fid.replace('Data', 'Meta')
-                    f_meta = f.replace(fid, fid_meta)
+                    f_meta = f.with_name(f.name.replace('Data', 'Meta'))
 
                     data_temp_df = pd.read_csv(f, header = 0)
                     meta_temp_df = pd.read_csv(f_meta).squeeze()
@@ -401,7 +401,7 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
 
                     data_temp_df['Apparent Heat Capacity (J/g-K)'] = data_temp_df['DSC/(mW/mg)']/data_temp_df['Heating rate (K/s)']
 
-                    col_name = f.split('.csv')[0].split('_')[-1]
+                    col_name = f.stem.split('_')[-1]
 
                     data_temp_df['Temp (C)'] = data_temp_df['Temp (C)'].round(decimals = 1)
 
@@ -461,7 +461,7 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
                         i = round(i, 1)
                         j = round(i-3, 1)
                         k = round(i+3, 1)
-                        if i < 85 or i > 400:
+                        if i < 85 or i > 400 or j not in reduced_df.index or k not in reduced_df.index:
                             continue
                         elif reduced_df_abs.loc[j,'DSC_deriv'] > d_dsc_threshold and reduced_df_abs.loc[k,'DSC_deriv'] > d_dsc_threshold:
                             if reduced_df_abs.loc[i,'Normalized MLR (1/s)'] < mlr_threshold:
@@ -536,6 +536,8 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
                     else:
                         concat_list.append(reduced_df)
 
+            if data_df.empty:
+                continue
             data_df = pd.concat(concat_list, axis = 1)
 
             for m in plot_dict.keys():
@@ -550,34 +552,30 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
 
             # populate onset_df dataframe filled with data pertinent to onset of decomposition
 
-            HR_display_dict = {'10K_min': '10 &deg;C/min', '30K_min': '30 &deg;C/min', '3K_min': '3 &deg;C/min'}
+            rate_label = HR.replace('K_min', ' &deg;C/min')
 
             m, s = safe_mean_std(onset_temp_list)
-            onset_df.at['Mean Onset Temperature (&deg;C)', HR_display_dict[HR]] = m
-            onset_df.at['Std. Dev. Onset Temperature (&deg;C)', HR_display_dict[HR]] = s
+            onset_df.at['Mean Onset Temperature (&deg;C)', rate_label] = m
+            onset_df.at['Std. Dev. Onset Temperature (&deg;C)', rate_label] = s
 
             m, s = safe_mean_std(onset_mlr_list)
-            onset_df.at['Mean Normalized MLR at Onset (1/s)', HR_display_dict[HR]] = m
-            onset_df.at['Std. Dev. Normalized MLR at Onset (1/s)', HR_display_dict[HR]] = s
+            onset_df.at['Mean Normalized MLR at Onset (1/s)', rate_label] = m
+            onset_df.at['Std. Dev. Normalized MLR at Onset (1/s)', rate_label] = s
 
             m, s = safe_mean_std(onset_nmass_list)
-            onset_df.at['Mean Mass Fraction at Onset', HR_display_dict[HR]] = m
-            onset_df.at['Std. Dev. Mass Fraction at Onset', HR_display_dict[HR]] = s
+            onset_df.at['Mean Mass Fraction at Onset', rate_label] = m
+            onset_df.at['Std. Dev. Mass Fraction at Onset', rate_label] = s
 
             m, s = safe_mean_std(return_temp_list)
-            onset_df.at['Mean Temperature at end of Decomposition (&deg;C)', HR_display_dict[HR]] = m
-            onset_df.at['Std. Dev. Temperature at end of Decomposition (&deg;C)', HR_display_dict[HR]] = s
+            onset_df.at['Mean Temperature at end of Decomposition (&deg;C)', rate_label] = m
+            onset_df.at['Std. Dev. Temperature at end of Decomposition (&deg;C)', rate_label] = s
 
         display_df = build_display_table(onset_df)
 
-        if '3 &deg;C/min' in display_df.columns and '10 &deg;C/min' in display_df.columns and '30 &deg;C/min' in display_df.columns:
-            display_df = display_df.loc[:,['3 &deg;C/min', '10 &deg;C/min', '30 &deg;C/min']]
-        elif '10 &deg;C/min' in display_df.columns and '30 &deg;C/min' in display_df.columns:
-            display_df = display_df.loc[:,['10 &deg;C/min', '30 &deg;C/min']]
-        else:
-            pass
+        display_df = display_df[sorted(display_df, key=lambda label: float(label.split()[0]))]
 
-        display_df.to_html(f'{data_dir}{material}/STA/{material}_STA_Decomposition_Onset_Temp_Table.html',escape=False,index=True,border=0)
+        onset_table = sta_dir / f'{material}_STA_Decomposition_Onset_Temp_Table.html'
+        display_df.to_html(job.output(onset_table), escape=False, index=True, border=0)
 
         # calculate mean melting temperature
         if len(melt_temp) > 2:
@@ -595,25 +593,20 @@ for d in sorted((f for f in os.listdir(data_dir) if not f.startswith(".")), key=
 
             html_df.index.rename('Value',inplace=True)
             html_df = html_df.reset_index()
-            html_df.to_html(f'{data_dir}{material}/STA/{material}_STA_Analysis_Melting_Temp_Table.html',index=False,border=0)
+            melting_table = sta_dir / f'{material}_STA_Analysis_Melting_Temp_Table.html'
+            html_df.to_html(job.output(melting_table), index=False, border=0)
 
-        plot_dir = f'../03_Charts/{material}/STA/N2/'
+        plot_dir = sta_paths.directory(save_dir, material) / 'N2'
+        plot_dir.mkdir(parents=True, exist_ok=True)
 
-        plot_inc = {'Mass': 0.2, 'MLR': 0.001, 'Heat_Flow': 0.5, 'Cp': 0.5, 'd': 0.1}
+        for quantity, suffix in plot_dict.items():
+            fig = plot_mean_data(plot_data_df, quantity)
+            format_and_save_plot(fig, suffix, job.output(plot_dir / f'{material}_STA_{suffix}.html'))
 
-        for m in plot_dict.keys():    
-            fig = go.Figure()
-
-            plot_data = plot_data_df.filter(regex = m)
-            plot_mean_data(plot_data)
-
-            inc = plot_inc[plot_dict[m]]
-
-            if not os.path.exists(plot_dir):
-                os.makedirs(plot_dir)
-
-            suffix = plot_dict[m]
-            format_and_save_plot(inc, f'{plot_dir}{material}_STA_{suffix}.html')
+        cp_10k = plot_mean_data(plot_data_df, 'Apparent Heat Capacity', heating_rate='10K_min')
+        if cp_10k.data:
+            format_and_save_plot(cp_10k, 'Cp_10K_min', job.output(plot_dir / f'{material}_STA_Cp_10K_min.html'))
+        job.complete()
 
     else:
         continue

@@ -1,0 +1,61 @@
+{
+	"material": "Lightweight Type X Gypsum Wallboard - Gypsum Core",
+	"alternate names": [
+		"USG_EcoSmart_Type_X_Gypsum",
+		"EcoSmart_X_Core",
+		"EcoSmart_Type_X_Core"
+	],
+	"material_dir": "Lightweight_Type_X_Gypsum_Wallboard_Gypsum_Core",
+	"parent material": "Lightweight Type X Gypsum Wallboard",
+	"component material": [],
+	"material category": [
+		"interior finish"
+	],
+	"image file": "",
+	"image 600x400 file": "",
+	"video file": "",
+	"description": "The gypsum core of a lightweight Type X wallboard.",
+	"short desc": "Gypsum core from lightweight Type X wallboard.",
+	"source": "USG EcoSmart Type X gypsum. Density is the mean for six laser flash specimens.",
+	"density": "549 kg/m<sup>3</sup>",
+	"property scales": [
+		"milligram"
+	],
+	"measured property": [
+	{
+		"test name": "thermal diffusivity",
+		"test description": "",
+		"display name": "",
+		"graph": "LFA/Lightweight_Type_X_Gypsum_Wallboard_Gypsum_Core_Thermal_Diffusivity.html",
+		"table": "LFA/Lightweight_Type_X_Gypsum_Wallboard_Gypsum_Core_Thermal_Diffusivity.html"
+	},
+	{
+		"test name": "mass loss rate",
+		"test description": "Initial-mass-normalized mass loss rate [1/s] was measured in the simultaneous thermal analyzer experiments at three heating rates: 3 K/min, 10 K/min, and 30 K/min.",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Simultaneous Thermal Analyzer",
+				"graph": "STA/N2/Lightweight_Type_X_Gypsum_Wallboard_Gypsum_Core_STA_MLR.html"
+			}		]
+	}],
+	"derived property": [
+	{
+		"test name": "apparent specific heat capacity",
+		"test description": "",
+		"display name": "",
+		"graph": "STA/N2/Lightweight_Type_X_Gypsum_Wallboard_Gypsum_Core_STA_Cp_10K_min.html"
+	},
+	{
+		"test name": "temperature at onset of decomposition",
+		"test description": "",
+		"display name": "",
+		"table": "STA/Lightweight_Type_X_Gypsum_Wallboard_Gypsum_Core_STA_Decomposition_Onset_Temp_Table.html"
+	},
+	{
+		"test name": "emissivity",
+		"test description": "",
+		"display name": "",
+		"table": "FTIR/IS/Lightweight_Type_X_Gypsum_Wallboard_Gypsum_Core_Emissivity.html",
+		"graph": "FTIR/IS/Lightweight_Type_X_Gypsum_Wallboard_Gypsum_Core_Emissivity.html"
+	}]
+}

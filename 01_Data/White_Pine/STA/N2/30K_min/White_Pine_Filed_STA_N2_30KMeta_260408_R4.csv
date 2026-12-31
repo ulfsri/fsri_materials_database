@@ -1,0 +1,36 @@
+#EXPORTTYPE,NGB PARSER
+#FILE,White_Pine_Filed_STA_N2_30K_260408_R1.ngb-ss3
+#FORMAT,NGB PARSER
+#FTYPE,NGB PARSER
+#IDENTITY,White_Pine_Filed_30K_C
+#DECIMAL,POINT
+#SEPARATOR,COMMA
+#MTYPE,TG
+#INSTRUMENT,STA449F3A-0157-M
+#PROJECT,NIJ 2019
+#DATE/TIME,2026-04-08T17:06:07+00:00
+#CORR. FILE, 
+#TEMPCAL, 
+#SENSITIVITY, 
+#LABORATORY,UL FSRI
+#OPERATOR,John
+#REMARK,"White Pine from Isaac at NIST for MAC-FP study (IAFSS).
+Same as 133_White_Pine, but prepared by filing/rasp instead of cryomill.
+Re-run to verify previous data was not affected by plugged exhaust fitting/overpressure.
+(C+S) mass is +/- 0.01 mG."
+#SAMPLE,White_Pine_Filed
+#SAMPLE MASS/mg,3.97
+#MATERIAL,White_Pine_Filed
+#REFERENCE, 
+#REFERENCE MASS/mg,0
+#TYPE OF CRUCIBLE,"PtRh20 85 l, with lid"
+#SAMPLE CRUCIBLE MASS/mg,256.5799865722656
+#REFERENCE CRUCIBLE MASS/mg,0
+#PURGE 1 MFC,NITROGEN250.0 ml/min
+#PURGE 2 MFC,OXYGEN252.5 ml/min
+#PROTECTIVE MFC,NITROGEN250.0 ml/min
+#DSC RANGE/uV,5000
+#TG RANGE/mg,35000
+#TAU-R,---
+#CORR. CODE,0
+#EXO,-1

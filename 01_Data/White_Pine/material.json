@@ -1,0 +1,150 @@
+{
+	"material": "White Pine",
+	"alternate names": [
+		"white pine lumber",
+		"white pine wood",
+		"pine boards",
+		"wood",
+		"lumber",
+		"macfp",
+		"char",
+		"133_White_Pine",
+		"WP"
+	],
+	"material_dir": "White_Pine",
+	"parent material": "",
+	"component material": [],
+	"material category": [
+		"interior finish",
+		"structural",
+		"cellulosic materials"
+	],
+	"image file": "White_Pine.jpg",
+	"image 600x400 file": "White_Pine600x400.jpg",
+	"video file": "",
+	"description": "White pine is a lightweight softwood used for interior paneling, trim and construction lumber.",
+	"short desc": "White pine is a softwood used for paneling, trim and lumber.",
+	"source": "Large lot of lumber procured from lumber mill in Eastern United States.",
+	"density": "379 kg/m<sup>3</sup>",
+	"property scales": [
+		"milligram",
+		"bench scale"
+	],
+	"measured property": [
+	{
+		"test name": "thermal conductivity",
+		"test description": "",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Unconditioned",
+				"graph": "HFM/White_Pine_HFM_Wet_conductivity.html",
+				"table": "HFM/White_Pine_HFM_Wet_conductivity.html"
+			},
+			{
+				"display name": "Dried",
+				"graph": "HFM/White_Pine_HFM_Dry_conductivity.html",
+				"table": "HFM/White_Pine_HFM_Dry_conductivity.html"
+			}
+		]
+	},
+	{
+		"test name": "thermal diffusivity",
+		"test description": "",
+		"display name": "",
+		"graph": "LFA/White_Pine_Thermal_Diffusivity.html",
+		"table": "LFA/White_Pine_Thermal_Diffusivity.html"
+	},
+	{
+		"test name": "thermal expansion",
+		"test description": "",
+		"display name": "",
+		"nested tests": [
+			{
+				"display name": "Relative Length Change",
+				"graph": "DIL/White_Pine_Relative_Length_Change.html",
+				"table": "DIL/White_Pine_Relative_Length_Change.html"
+			}
+		]
+	},
+	{
+		"test name": "mass loss rate",
+		"test description": "",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Simultaneous Thermal Analyzer",
+				"graph": "STA/N2/White_Pine_STA_MLR.html"
+			},
+			{
+				"display name": "Cone Calorimeter: 25 kW/m<sup>2</sup>",
+				"graph": "Cone/White_Pine_Cone_MLR_25.html"
+			},
+			{
+				"display name": "Cone Calorimeter: 50 kW/m<sup>2</sup>",
+				"graph": "Cone/White_Pine_Cone_MLR_50.html"
+			},
+			{
+				"display name": "Cone Calorimeter: 75 kW/m<sup>2</sup>",
+				"graph": "Cone/White_Pine_Cone_MLR_75.html"
+			}
+		]
+	},
+	{
+		"test name": "heat release rate per unit area",
+		"test description": "",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Cone Calorimeter: 25 kW/m<sup>2</sup>",
+				"graph": "Cone/White_Pine_Cone_HRRPUA_25.html",
+				"table": "Cone/White_Pine_Cone_Analysis_HRRPUA_Table_25.html"
+			},
+			{
+				"display name": "Cone Calorimeter: 50 kW/m<sup>2</sup>",
+				"graph": "Cone/White_Pine_Cone_HRRPUA_50.html",
+				"table": "Cone/White_Pine_Cone_Analysis_HRRPUA_Table_50.html"
+			},
+			{
+				"display name": "Cone Calorimeter: 75 kW/m<sup>2</sup>",
+				"graph": "Cone/White_Pine_Cone_HRRPUA_75.html",
+				"table": "Cone/White_Pine_Cone_Analysis_HRRPUA_Table_75.html"
+			}
+		]
+	},
+	{
+		"test name": "carbon monoxide yield",
+		"test description": "",
+		"display name": "",
+		"table": "Cone/White_Pine_Cone_Analysis_CO_Table.html"
+	}],
+	"derived property": [
+	{
+		"test name": "density",
+		"test description": "",
+		"display name": "",
+		"graph": "Derived/White_Pine_Density.html"
+	},
+	{
+		"test name": "apparent specific heat capacity",
+		"test description": "",
+		"display name": "",
+		"graph": "STA/N2/White_Pine_STA_Cp_10K_min.html"
+	},
+	{
+		"test name": "thermal conductivity",
+		"test description": "",
+		"display name": "",
+		"graph": "Derived/White_Pine_Thermal_Conductivity.html"
+	},
+	{
+		"test name": "temperature at onset of decomposition",
+		"test description": "",
+		"display name": "",
+		"table": "STA/White_Pine_STA_Decomposition_Onset_Temp_Table.html"
+	},
+	{
+		"test name": "emissivity",
+		"test description": "",
+		"display name": "",
+		"table": "FTIR/IS/White_Pine_Emissivity.html",
+		"graph": "FTIR/IS/White_Pine_Emissivity.html"
+	}]
+}

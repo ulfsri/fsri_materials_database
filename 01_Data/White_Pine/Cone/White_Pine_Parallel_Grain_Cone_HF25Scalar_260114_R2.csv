@@ -1,0 +1,22 @@
+LABORATORY,FSRI 
+TEST IDENT,White_Pine_P_HF25_R2
+OPERATOR,Marino
+MATERIAL,White_Pine_Parallel_Grain
+ORIENTATION,Horizontal
+HEAT FLUX,25
+SURF AREA,0.009999999776482582
+C FACTOR,0.03953419625759125
+SPEC HOLDER DIFF,-566
+SPECIMEN MASS,94.02999877929688
+SCAN TIME,0.25
+O2 DELAY TIME,9
+CO DELAY TIME,8
+CO2 DELAY TIME,7
+FLOW FACTOR,1
+SCAN COUNT,8486
+TIME TO IGN,107
+END OF TEST SCAN,8006
+END OF TEST TIME,2001.5
+TEST STATUS,1
+PRE TEST CMT,Dimensions: 99.49 x 99.75 x 26.35 mm; with tie wires
+POST TEST CMT,"Spark igniter left in ~20 minutes. Sample charred, fractured, embrittled, and warped. Sample's surface was not uniform/flat after test. Sample exhibited whispy translucent violet/orange flames that danced across its surface."

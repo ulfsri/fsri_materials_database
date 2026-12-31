@@ -1,0 +1,50 @@
+{
+	"material": "Lightweight Mold-Resistant Type X Gypsum Wallboard",
+	"alternate names": [
+		"mold-resistant Type X drywall",
+		"lightweight mold-resistant gypsum board",
+		"mold-resistant Type X plasterboard",
+		"USG_EcoSmart_Mold_X",
+		"USG_EcoSmart_Mold",
+		"USG_Mold_Type_X_Paper",
+		"USG",
+		"USG_X_Mold"
+	],
+	"material_dir": "Lightweight_Mold_Resistant_Type_X_Gypsum_Wallboard",
+	"parent material": "",
+	"component material": [
+		"Lightweight Mold-Resistant Type X Gypsum Wallboard - Gypsum Core"
+	],
+	"material category": [
+		"interior finish"
+	],
+	"image file": "Lightweight_Mold_Resistant_Type_X_Gypsum_Wallboard.jpg",
+	"image 600x400 file": "Lightweight_Mold_Resistant_Type_X_Gypsum_Wallboard600x400.jpg",
+	"video file": "",
+	"description": "Lightweight Type X gypsum panel is a fire-resistant board designed to resist mold growth in interior wall and ceiling applications.",
+	"short desc": "Lightweight Type X gypsum wallboard designed to resist mold growth.",
+	"source": "Samples cut from approximately 15.8 mm thick commercially-available gypsum board.",
+	"density": "592 kg/m<sup>3</sup>",
+	"property scales": [
+		"bench scale"
+	],
+	"measured property": [
+	{
+		"test name": "thermal conductivity",
+		"test description": "",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Unconditioned",
+				"graph": "HFM/Lightweight_Mold_Resistant_Type_X_Gypsum_Wallboard_HFM_Wet_conductivity.html",
+				"table": "HFM/Lightweight_Mold_Resistant_Type_X_Gypsum_Wallboard_HFM_Wet_conductivity.html"
+			},
+			{
+				"display name": "Dried",
+				"graph": "HFM/Lightweight_Mold_Resistant_Type_X_Gypsum_Wallboard_HFM_Dry_conductivity.html",
+				"table": "HFM/Lightweight_Mold_Resistant_Type_X_Gypsum_Wallboard_HFM_Dry_conductivity.html"
+			}
+		]
+	}],
+	"derived property": [
+]
+}

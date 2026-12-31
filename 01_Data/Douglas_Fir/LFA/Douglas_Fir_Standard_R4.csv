@@ -1,0 +1,50 @@
+#material,Douglas_Fir
+#sample_name,DF
+#identity,Douglas Fir
+#replicate,4
+#test_datetime,2024-01-13 18:05:24
+#database,Materials_Database.mdb
+#layer_materials,Douglas Fir
+#layer_thicknesses_mm,1.187
+#orientation,unspecified
+#operator,Grayson
+#instrument,LFA46700B-1067-L
+#coating,Graphite
+#sample_notes,Sample #1
+#match_notes,
+#runsheet_row,10
+#runsheet_material,Douglas Fir
+#runsheet_sample,1
+#runsheet_operator,Grayson
+#mass_mg,69.34
+#diameter_mm,12.65
+#thickness_mm,1.187
+#density_kg_m3,464.7957903241686
+#runsheet_notes,"Mass after coating: 70.57 mg, after test mass: 70.38 mg"
+#specimen_basis,single layer
+#mdb_diameter_mm,12.65
+#mdb_layer_densities_g_cm3,0.455
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman)
+#model_application,finite pulse; linear preflash baseline; face and rim losses
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2."
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.
+#sta_used,no
+#dil_used,yes
+#sta_source,
+#expansion_source,DIL Douglas_Fir: unspecified
+#shots,18
+#shots_used,18
+#shots_review,18
+#shots_excluded,0
+#shots_rejected,0
+#shots_failed,0
+#shots_multilayer,0
+#temperature_rows,6
+##
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25.0,0.15685089303666666,0.0001852879863600615,0.0001816338367986289,0.0125209435745
+50.0,0.152584131209,0.0004268840858099033,0.0001839157742974072,0.013046014632566667
+75.0,0.14738683682233333,0.0009264638153153375,0.00016630663943445392,0.0122681729371
+100.0,0.14354562232133333,0.00020217846009581706,0.00015618324661656919,0.011853787220666667
+125.0,0.13840283346066667,0.0006835203345021655,0.00015361713729933584,0.012042406177533334
+150.0,0.13365657659733332,0.00015570899480147121,0.0001499829192769165,0.01217909323

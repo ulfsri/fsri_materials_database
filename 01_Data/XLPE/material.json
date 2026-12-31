@@ -1,0 +1,103 @@
+{
+	"material": "Cross-linked Polyethylene (XLPE) Foam",
+	"alternate names": [
+		"XLPE",
+		"XPE foam",
+		"XLPE 6000",
+		"crosslinked polyethylene foam",
+		"149_XLPE_6000"
+	],
+	"material_dir": "XLPE",
+	"parent material": "",
+	"component material": [],
+	"material category": [
+		"general polymer",
+		"insulation"
+	],
+	"image file": "XLPE.jpg",
+	"image 600x400 file": "XLPE600x400.jpg",
+	"video file": "",
+	"description": "Cross-linked polyethylene (XLPE) foam has a cellular structure and is used for cushioning, packaging and thermal insulation.",
+	"short desc": "Polyethylene foam used for cushioning and insulation.",
+	"source": "Samples taken from commerically-available cross-linked polyethylene foam.",
+	"density": "87 kg/m<sup>3</sup>",
+	"property scales": [
+		"milligram",
+		"bench scale"
+	],
+	"measured property": [
+	{
+		"test name": "mass loss rate",
+		"test description": "",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Simultaneous Thermal Analyzer",
+				"graph": "STA/N2/XLPE_STA_MLR.html"
+			},
+			{
+				"display name": "Cone Calorimeter: 25 kW/m<sup>2</sup>",
+				"graph": "Cone/XLPE_Cone_MLR_25.html"
+			},
+			{
+				"display name": "Cone Calorimeter: 50 kW/m<sup>2</sup>",
+				"graph": "Cone/XLPE_Cone_MLR_50.html"
+			},
+			{
+				"display name": "Cone Calorimeter: 75 kW/m<sup>2</sup>",
+				"graph": "Cone/XLPE_Cone_MLR_75.html"
+			}
+		]
+	},
+	{
+		"test name": "heat release rate per unit area",
+		"test description": "",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Cone Calorimeter: 25 kW/m<sup>2</sup>",
+				"graph": "Cone/XLPE_Cone_HRRPUA_25.html",
+				"table": "Cone/XLPE_Cone_Analysis_HRRPUA_Table_25.html"
+			},
+			{
+				"display name": "Cone Calorimeter: 50 kW/m<sup>2</sup>",
+				"graph": "Cone/XLPE_Cone_HRRPUA_50.html",
+				"table": "Cone/XLPE_Cone_Analysis_HRRPUA_Table_50.html"
+			},
+			{
+				"display name": "Cone Calorimeter: 75 kW/m<sup>2</sup>",
+				"graph": "Cone/XLPE_Cone_HRRPUA_75.html",
+				"table": "Cone/XLPE_Cone_Analysis_HRRPUA_Table_75.html"
+			}
+		]
+	},
+	{
+		"test name": "carbon monoxide yield",
+		"test description": "",
+		"display name": "",
+		"table": "Cone/XLPE_Cone_Analysis_CO_Table.html"
+	}],
+	"derived property": [
+	{
+		"test name": "soot yield",
+		"test description": "",
+		"display name": "",
+		"table": "Cone/XLPE_Cone_Analysis_Soot_Table.html"
+	},
+	{
+		"test name": "apparent specific heat capacity",
+		"test description": "",
+		"display name": "",
+		"graph": "STA/N2/XLPE_STA_Cp_10K_min.html"
+	},
+	{
+		"test name": "melting temperature and enthalpy of melting",
+		"test description": "",
+		"display name": "",
+		"table": "STA/XLPE_STA_Analysis_Melting_Temp_Table.html"
+	},
+	{
+		"test name": "temperature at onset of decomposition",
+		"test description": "",
+		"display name": "",
+		"table": "STA/XLPE_STA_Decomposition_Onset_Temp_Table.html"
+	}]
+}

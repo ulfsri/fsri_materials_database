@@ -1,0 +1,54 @@
+#material,White_Pine,,,
+#sample_name,White_Pine_R2_S1,,,
+#identity,White_Pine_R2,,,
+#replicate,3,,,
+#test_datetime,10/1/2025 12:44,,,
+#database,Materials_Database.mdb,,,
+#layer_materials,White Pine,,,
+#layer_thicknesses_mm,2.009,,,
+#orientation,Perpendicular,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,Runsheet diameter differs from MDB by >0.01 mm,,,
+#runsheet_row,202,,,
+#runsheet_material,White_Pine_R2,,,
+#runsheet_sample,1,,,
+#runsheet_operator,Luqing,,,
+#mass_mg,103.24,,,
+#diameter_mm,12.74,,,
+#thickness_mm,2.009,,,
+#density_kg_m3,403.1246192,,,
+#runsheet_notes,"Position C; | Test date: Oct 1,2025",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.7,,,
+#mdb_layer_densities_g_cm3,0.401,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,yes,,,
+#dil_used,yes,,,
+#sta_source,White_Pine,,,
+#expansion_source,DIL White_Pine: unspecified,,,
+#shots,48,,,
+#shots_used,38,,,
+#shots_review,38,,,
+#shots_excluded,10,,,
+#shots_rejected,0,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,12,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.152443796,0.000647477,8.39E-05,0.005353107
+50,0.155210583,0.001021492,6.15E-05,0.004417648
+75,0.15656437,0.000656889,6.38E-05,0.004487026
+100,0.152416754,0.000392394,6.89E-05,0.004961156
+150,0.142617987,0.00027056,6.89E-05,0.005328593
+200,0.134631023,0.000610013,6.73E-05,0.005523863
+250,0.127702848,0.001713828,7.94E-05,0.006763791
+300,0.128655566,0.003879522,0.000109075,0.008594075
+350,0.156301096,0.005893365,0.00014677,0.009252418
+400,0.340286812,0.009396669,0.00044476,0.011622796

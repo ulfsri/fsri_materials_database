@@ -1,0 +1,60 @@
+#material,143_USG_TypeX_Backing_Paper
+#sample_name,143_USG_TypeX_Backing_Paper_R1_S2
+#identity,143_USG_TypeX_Backing_Paper_R1
+#replicate,2
+#test_datetime,2026-01-28 15:54:38
+#database,Materials_Database.mdb
+#layer_materials,143_USG_TypeX_Backing_Paper
+#layer_thicknesses_mm,3.439
+#orientation,unspecified
+#operator,Luqing
+#instrument,LFA46700B-1067-L
+#coating,Graphite
+#sample_notes,
+#match_notes,
+#runsheet_row,383
+#runsheet_material,143_USG_TypeX_Backing_Paper_R1
+#runsheet_sample,2
+#runsheet_operator,Luqing
+#mass_mg,309.45
+#diameter_mm,12.64
+#thickness_mm,3.439
+#density_kg_m3,717.0910167021293
+#runsheet_notes,"Test date: Jan 28,2026"
+#specimen_basis,single layer
+#mdb_diameter_mm,12.64
+#mdb_layer_densities_g_cm3,0.718
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman)
+#model_application,finite pulse; linear preflash baseline; face and rim losses
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2."
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.
+#sta_used,no
+#dil_used,yes
+#sta_source,
+#expansion_source,DIL 143_USG_TypeX_Backing_Paper:unspecified
+#shots,63
+#shots_used,49
+#shots_review,49
+#shots_excluded,14
+#shots_rejected,0
+#shots_failed,0
+#shots_multilayer,0
+#temperature_rows,16
+##
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25.0,0.275784816088,0.005018676392383802,0.00026196004351337226,0.00984791981842
+50.0,0.25467224369066666,0.0029581222863273872,0.00013685414399620862,0.00559490225817
+75.0,0.2432883555185,0.0026115285488092195,9.004233640276758e-05,0.0044644864400175
+100.0,0.2388895691435,0.0034752043943455484,0.0001225904209755984,0.0060292175291125
+150.0,0.33096370572275,0.07277968900144327,0.0005189571594210494,0.017593125704275
+200.0,0.214772161104,0.0013009692879920151,0.00032582727809571713,0.017515450012575
+250.0,0.1884931019975,0.0012545850125418878,0.00010625679995652286,0.005732050820875001
+300.0,0.176653726222,0.0028624916471190536,0.00024096861428701474,0.01070742618271
+350.0,0.18883569190375,0.005101248334173477,0.00022011812758345546,0.0095063390598825
+400.0,0.2007278466695,0.007981283984267906,0.0002795564733396513,0.0124544136836825
+500.0,0.20894576510875001,0.010788728385973478,0.0002270773957511191,0.00948526675088
+600.0,0.2284366037935,0.05403419462510281,0.000968923037999658,0.0356315596696
+700.0,0.2341566595185,0.021191058474644253,0.0008291419648902574,0.0263273593987
+800.0,,,,
+900.0,,,,
+1200.0,,,,

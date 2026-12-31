@@ -1,0 +1,75 @@
+{
+	"material": "Weather-Resistant Coated Oriented Strand Board",
+	"alternate names": [
+		"weather-resistant coated OSB",
+		"coated OSB sheathing",
+		"ZIP System sheathing",
+		"112_Zip_OSB",
+		"waterproof OSB",
+		"Zip_OSB"
+	],
+	"material_dir": "Weather_Resistant_Coated_OSB",
+	"parent material": "",
+	"component material": [],
+	"material category": [
+		"engineered wood",
+		"structural"
+	],
+	"image file": "Weather_Resistant_Coated_OSB.jpg",
+	"image 600x400 file": "Weather_Resistant_Coated_OSB600x400.jpg",
+	"video file": "",
+	"description": "This oriented strand board (OSB) sheathing has a green weather-resistant coating on the exterior face of the panel.",
+	"short desc": "OSB sheathing with a green weather-resistant coating.",
+	"source": "Samples cut from Huber ZIP System OSB sheathing approximately 12 mm thick.",
+	"density": "585 kg/m<sup>3</sup> (estimated)",
+	"property scales": [
+		"milligram",
+		"bench scale"
+	],
+	"measured property": [
+	{
+		"test name": "thermal conductivity",
+		"test description": "",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Unconditioned",
+				"graph": "HFM/Weather_Resistant_Coated_OSB_HFM_Wet_conductivity.html",
+				"table": "HFM/Weather_Resistant_Coated_OSB_HFM_Wet_conductivity.html"
+			},
+			{
+				"display name": "Dried",
+				"graph": "HFM/Weather_Resistant_Coated_OSB_HFM_Dry_conductivity.html",
+				"table": "HFM/Weather_Resistant_Coated_OSB_HFM_Dry_conductivity.html"
+			}
+		]
+	},
+	{
+		"test name": "mass loss rate",
+		"test description": "Initial-mass-normalized mass loss rate [1/s] was measured in the simultaneous thermal analyzer experiments at three heating rates: 3 K/min, 10 K/min, and 30 K/min.",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Simultaneous Thermal Analyzer",
+				"graph": "STA/N2/Weather_Resistant_Coated_OSB_STA_MLR.html"
+			}		]
+	}],
+	"derived property": [
+	{
+		"test name": "apparent specific heat capacity",
+		"test description": "",
+		"display name": "",
+		"graph": "STA/N2/Weather_Resistant_Coated_OSB_STA_Cp_10K_min.html"
+	},
+	{
+		"test name": "temperature at onset of decomposition",
+		"test description": "",
+		"display name": "",
+		"table": "STA/Weather_Resistant_Coated_OSB_STA_Decomposition_Onset_Temp_Table.html"
+	},
+	{
+		"test name": "emissivity",
+		"test description": "",
+		"display name": "",
+		"table": "FTIR/IS/Weather_Resistant_Coated_OSB_Emissivity.html",
+		"graph": "FTIR/IS/Weather_Resistant_Coated_OSB_Emissivity.html"
+	}]
+}

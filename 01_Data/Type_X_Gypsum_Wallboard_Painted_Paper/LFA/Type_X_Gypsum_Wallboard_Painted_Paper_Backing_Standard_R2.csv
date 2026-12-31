@@ -1,0 +1,59 @@
+#material,143_USG_TypeX_Paint_Backing_Paper
+#sample_name,143_USG_TypeX_Paint_Backing_Paper_R1_S2
+#identity,143_USG_TypeX_Paint_Backing_Paper_R
+#replicate,2
+#test_datetime,2026-02-05 11:13:27
+#database,Materials_Database.mdb
+#layer_materials,143_USG_TypeX_Paint_Backing_Paper
+#layer_thicknesses_mm,3.011
+#orientation,unspecified
+#operator,Luqing
+#instrument,LFA46700B-1067-L
+#coating,Graphite
+#sample_notes,
+#match_notes,Runsheet diameter differs from MDB by >0.01 mm
+#runsheet_row,389
+#runsheet_material,143_USG_TypeX_Paint_Backing_Paper_R1
+#runsheet_sample,2
+#runsheet_operator,Luqing
+#mass_mg,321.45
+#diameter_mm,12.72
+#thickness_mm,3.011
+#density_kg_m3,840.1146742774902
+#runsheet_notes,"Test date: Feb 5,2026 | It was '143_USG_TypeX_Paint_Backing_Paper_R' in LFA database due to the limitation of number of characters."
+#specimen_basis,single layer
+#mdb_diameter_mm,12.7
+#mdb_layer_densities_g_cm3,0.816
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman)
+#model_application,finite pulse; linear preflash baseline; face and rim losses
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2."
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.
+#sta_used,no
+#dil_used,no
+#sta_source,
+#expansion_source,LFA reference thickness
+#shots,60
+#shots_used,60
+#shots_review,60
+#shots_excluded,0
+#shots_rejected,0
+#shots_failed,0
+#shots_multilayer,0
+#temperature_rows,15
+##
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25.0,0.26682041345025,0.0008335365187643635,0.0001847426060692406,0.0082838734424425
+50.0,0.25045156697625,0.0017902004159886093,0.00012229494958099078,0.0058375098341375
+75.0,0.23592692557975,0.0014678152783465042,8.427562153409061e-05,0.0042766519377650004
+100.0,0.23497615002725,0.003413025350602758,7.991671820859016e-05,0.004016283292915
+150.0,0.2783862919385,0.04355746550516803,0.00039992268037089963,0.0152584441558225
+200.0,0.196589901726,0.0008434235290750548,0.00020127155221169582,0.011596970968
+250.0,0.17895677761325,0.001091046725656838,0.00011123938779232074,0.0064352605814525
+300.0,0.17131913157075,0.001657064350827077,0.00013007562056988742,0.0076450203345875
+350.0,0.17962088586375,0.0044151104090182245,0.00014509238959497966,0.007402491857385
+400.0,0.18440157431425,0.007524109026417237,0.00017432056077418362,0.007763597131415
+500.0,0.211992042485,0.02095267817448854,0.0003693218709716601,0.0130692582556225
+600.0,0.19936147907524998,0.016394449383189257,0.0006622755381736139,0.01926183623419
+700.0,0.2074500761195,0.004261822216539901,0.000232362446568086,0.007889269417315
+800.0,0.28054920596125,0.008921176033347293,0.00038862487498485894,0.01044309531959
+900.0,0.35070205772675,0.029407345996424125,0.001397390100335264,0.02651609981681

@@ -1,0 +1,53 @@
+#material,147_AWC_Glu_Lam,,,
+#sample_name,147_AWC_Glu_Lam_Perp_R2_S1,,,
+#identity,147_AWC_Glu_Lam_Perp_R2,,,
+#replicate,3,,,
+#test_datetime,8/5/2026 12:33,,,
+#database,Material_database.mdb,,,
+#layer_materials,147_AWC_Glu_Lam,,,
+#layer_thicknesses_mm,2.376,,,
+#orientation,Perpendicular,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,Runsheet diameter differs from MDB by >0.01 mm,,,
+#runsheet_row,448,,,
+#runsheet_material,147_AWC_Glu_Lam_Perp_R2,,,
+#runsheet_sample,,,,
+#runsheet_operator,,,,
+#mass_mg,209.07,,,
+#diameter_mm,12.79,,,
+#thickness_mm,2.376,,,
+#density_kg_m3,684.8797296,,,
+#runsheet_notes,"Test date: Aug 5,2026",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.7,,,
+#mdb_layer_densities_g_cm3,0.683,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,partial,,,
+#dil_used,yes,,,
+#sta_source,147_AWC_Glu_Lam,,,
+#expansion_source,DIL 147_AWC_Glu_Lam: perpendicular,,,
+#shots,60,,,
+#shots_used,46,,,
+#shots_review,41,,,
+#shots_excluded,0,,,
+#shots_rejected,14,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,15,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.463636289,0.001904045,0.000369818,0.009769116
+50,0.550941375,0.002145226,0.000575799,0.01274422
+75,0.526755008,0.008907132,0.000506025,0.011788047
+100,0.47754729,0.002838554,0.000293357,0.007586108
+150,0.432285718,0.002160861,0.00018432,0.005304308
+200,0.387067852,0.000306898,0.000180094,0.005773133
+250,0.35474799,0.003013176,0.000164651,0.005779092
+300,0.321994141,0.000712376,0.000126005,0.004799139
+350,0.24383084,0.024011794,0.002972448,0.067928311

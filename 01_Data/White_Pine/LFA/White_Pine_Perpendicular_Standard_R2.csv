@@ -1,0 +1,55 @@
+#material,White_Pine,,,
+#sample_name,White_Pine_R1_S2,,,
+#identity,White_Pine_R1,,,
+#replicate,2,,,
+#test_datetime,9/29/2025 10:08,,,
+#database,Materials_Database.mdb,,,
+#layer_materials,White Pine,,,
+#layer_thicknesses_mm,1.897,,,
+#orientation,Perpendicular,,,
+#operator,Mark,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,,,,
+#runsheet_row,201,,,
+#runsheet_material,White_Pine_R1,,,
+#runsheet_sample,2,,,
+#runsheet_operator,,,,
+#mass_mg,93.9,,,
+#diameter_mm,12.65,,,
+#thickness_mm,1.897,,,
+#density_kg_m3,393.8468071,,,
+#runsheet_notes,,,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.65,,,
+#mdb_layer_densities_g_cm3,0.401,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,yes,,,
+#dil_used,yes,,,
+#sta_source,White_Pine,,,
+#expansion_source,DIL White_Pine: unspecified,,,
+#shots,44,,,
+#shots_used,43,,,
+#shots_review,42,,,
+#shots_excluded,1,,,
+#shots_rejected,0,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,11,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.15106883,0.000615758,8.00E-05,0.005310991
+50,0.157436153,0.000605132,6.38E-05,0.004596357
+75,0.157881911,0.000247716,7.09E-05,0.005029148
+100,0.153148087,0.00012642,7.47E-05,0.005454967
+150,0.143985472,0.00025359,7.23E-05,0.00564134
+200,0.137342463,0.000388506,6.76E-05,0.005539825
+250,0.134164574,0.000543077,6.19E-05,0.005143412
+300,0.138583242,0.000860272,7.30E-05,0.005619545
+400,0.368286553,0.000985096,0.000199355,0.005899912
+500,0.484277344,0.00145869,0.000443959,0.00946605
+600,0.608167768,0.001632464,0.000760701,0.012710593

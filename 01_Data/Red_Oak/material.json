@@ -1,0 +1,95 @@
+{
+	"material": "Red Oak",
+	"alternate names": [
+		"red oak lumber",
+		"oak hardwood",
+		"red oak wood",
+		"RO",
+		"hardwood"
+	],
+	"material_dir": "Red_Oak",
+	"parent material": "",
+	"component material": [],
+	"material category": [
+		"interior finish",
+		"cellulosic materials"
+	],
+	"image file": "Red_Oak.jpg",
+	"image 600x400 file": "Red_Oak600x400.jpg",
+	"video file": "",
+	"description": "Red oak is a hardwood with a prominent grain commonly used for flooring, interior trim and furniture.",
+	"short desc": "Red oak is a hardwood used for flooring, trim and furniture.",
+	"source": "Samples prepared from solid red oak wood procured in a large lot from Eastern United States.",
+	"density": "709 kg/m<sup>3</sup>",
+	"property scales": [
+		"milligram",
+		"bench scale"
+	],
+	"measured property": [
+	{
+		"test name": "thermal diffusivity",
+		"test description": "",
+		"display name": "",
+		"graph": "LFA/Red_Oak_Thermal_Diffusivity.html",
+		"table": "LFA/Red_Oak_Thermal_Diffusivity.html"
+	},
+	{
+		"test name": "thermal expansion",
+		"test description": "",
+		"display name": "",
+		"nested tests": [
+			{
+				"display name": "Relative Length Change",
+				"graph": "DIL/Red_Oak_Relative_Length_Change.html",
+				"table": "DIL/Red_Oak_Relative_Length_Change.html"
+			}
+		]
+	},
+	{
+		"test name": "mass loss rate",
+		"test description": "Initial-mass-normalized mass loss rate [1/s] was measured in the simultaneous thermal analyzer experiments at three heating rates: 3 K/min, 10 K/min, and 30 K/min.",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Simultaneous Thermal Analyzer",
+				"graph": "STA/N2/Red_Oak_STA_MLR.html"
+			}		]
+	}],
+	"derived property": [
+	{
+		"test name": "density",
+		"test description": "",
+		"display name": "",
+		"graph": "Derived/Red_Oak_Density.html"
+	},
+	{
+		"test name": "apparent specific heat capacity",
+		"test description": "",
+		"display name": "",
+		"graph": "STA/N2/Red_Oak_STA_Cp_10K_min.html"
+	},
+	{
+		"test name": "thermal conductivity",
+		"test description": "",
+		"display name": "",
+		"graph": "Derived/Red_Oak_Thermal_Conductivity.html"
+	},
+	{
+		"test name": "melting temperature and enthalpy of melting",
+		"test description": "",
+		"display name": "",
+		"table": "STA/Red_Oak_STA_Analysis_Melting_Temp_Table.html"
+	},
+	{
+		"test name": "temperature at onset of decomposition",
+		"test description": "",
+		"display name": "",
+		"table": "STA/Red_Oak_STA_Decomposition_Onset_Temp_Table.html"
+	},
+	{
+		"test name": "emissivity",
+		"test description": "",
+		"display name": "",
+		"table": "FTIR/IS/Red_Oak_Emissivity.html",
+		"graph": "FTIR/IS/Red_Oak_Emissivity.html"
+	}]
+}

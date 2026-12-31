@@ -1,0 +1,56 @@
+#material,Red_Pine,,,
+#sample_name,Red_Pine_R5_Parallel_Grain_S2,,,
+#identity,Red_Pine_R5,,,
+#replicate,10,,,
+#test_datetime,10/15/2025 14:40,,,
+#database,Materials_Database.mdb,,,
+#layer_materials,Red Pine,,,
+#layer_thicknesses_mm,1.929,,,
+#orientation,Parallel_Grain,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,,,,
+#runsheet_row,221,,,
+#runsheet_material,Red_Pine_R5,,,
+#runsheet_sample,2,,,
+#runsheet_operator,Luqing,,,
+#mass_mg,142.38,,,
+#diameter_mm,12.52,,,
+#thickness_mm,1.929,,,
+#density_kg_m3,599.5400804,,,
+#runsheet_notes,"Position D; | Test date: Oct 15,2025 | Parallel grain from RP specimen 2",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.52,,,
+#mdb_layer_densities_g_cm3,1.017,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,yes,,,
+#dil_used,no,,,
+#sta_source,Red_Pine,,,
+#expansion_source,LFA reference thickness,,,
+#shots,48,,,
+#shots_used,48,,,
+#shots_review,32,,,
+#shots_excluded,0,,,
+#shots_rejected,0,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,12,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.448011199,0.000201251,0.000173826,0.004694049
+50,0.498143045,0.001460438,0.00023146,0.005610373
+75,0.482101149,0.004192106,0.00030825,0.007767733
+100,0.442602891,0.001643204,0.000214182,0.005890204
+150,0.389249063,0.00048574,9.56E-05,0.002999931
+200,0.354964303,0.000678623,5.22E-05,0.001809659
+250,0.333807179,0.001494541,5.67E-05,0.002076587
+300,0.313953684,0.003164591,8.88E-05,0.003426943
+350,0.268966499,0.007559846,0.000200691,0.008729543
+400,0.208243655,0.000967981,0.00047702,0.026113902
+500,0.298862335,0.002992466,0.000639454,0.0229229
+600,0.409158739,0.003366029,0.000899728,0.023279129
