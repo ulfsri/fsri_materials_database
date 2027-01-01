@@ -1,0 +1,54 @@
+#material,146_AWC_LVL,,,
+#sample_name,146_AWC_LVL_Perp_R1_S1,,,
+#identity,146_AWC_LVL_Perp_R1,,,
+#replicate,1,,,
+#test_datetime,7/14/2026 15:24,,,
+#database,Material_database.mdb,,,
+#layer_materials,146_AWC_LVL,,,
+#layer_thicknesses_mm,2.364,,,
+#orientation,Perpendicular,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,Runsheet diameter differs from MDB by >0.01 mm,,,
+#runsheet_row,434,,,
+#runsheet_material,146_AWC_LVL_Perp_R1,,,
+#runsheet_sample,1,,,
+#runsheet_operator,Luqing,,,
+#mass_mg,181.17,,,
+#diameter_mm,12.75,,,
+#thickness_mm,2.364,,,
+#density_kg_m3,600.245014,,,
+#runsheet_notes,"Test date: July 14,2026",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.7,,,
+#mdb_layer_densities_g_cm3,0.6,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,partial,,,
+#dil_used,yes,,,
+#sta_source,146_AWC_LVL,,,
+#expansion_source,DIL 146_AWC_LVL: perpendicular,,,
+#shots,60,,,
+#shots_used,55,,,
+#shots_review,39,,,
+#shots_excluded,0,,,
+#shots_rejected,5,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,15,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.479998634,0.001678182,0.000267287,0.006839402
+50,0.512303981,0.001941801,0.000221743,0.005259704
+75,0.502716189,0.004669119,0.000189625,0.004586761
+100,0.46366517,0.000912308,0.000112239,0.002989333
+150,0.401060844,0.000375852,6.88E-05,0.002127063
+200,0.362877531,0.000803671,5.28E-05,0.00181345
+250,0.330518347,0.000504059,5.07E-05,0.001890278
+300,0.297238692,0.010002036,0.000165205,0.006381246
+350,0.19846251,0.005092507,0.0002161,0.012829952
+400,0.169566735,0.00087093,0.000710122,0.045096532

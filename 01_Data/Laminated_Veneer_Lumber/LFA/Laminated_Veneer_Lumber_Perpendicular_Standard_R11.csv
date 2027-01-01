@@ -1,0 +1,59 @@
+#material,146_AWC_LVL,,,
+#sample_name,146_AWC_LVL_Para_R3_S1,,,
+#identity,146_AWC_LVL_Para_R3,,,
+#replicate,11,,,
+#test_datetime,7/30/2026 14:58,,,
+#database,Material_database.mdb,,,
+#layer_materials,146_AWC_LVL,,,
+#layer_thicknesses_mm,2.429,,,
+#orientation,Parallel,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,Runsheet diameter differs from MDB by >0.01 mm,,,
+#runsheet_row,444,,,
+#runsheet_material,146_AWC_LVL_Para_R3,,,
+#runsheet_sample,1,,,
+#runsheet_operator,Luqing,,,
+#mass_mg,219.56,,,
+#diameter_mm,12.86,,,
+#thickness_mm,2.429,,,
+#density_kg_m3,695.9113004,,,
+#runsheet_notes,"Test date: July 30,2026",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.7,,,
+#mdb_layer_densities_g_cm3,0.6,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,partial,,,
+#dil_used,yes,,,
+#sta_source,146_AWC_LVL,,,
+#expansion_source,DIL 146_AWC_LVL: parallel,,,
+#shots,60,,,
+#shots_used,59,,,
+#shots_review,59,,,
+#shots_excluded,0,,,
+#shots_rejected,1,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,15,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.137724422,0.001111011,0.000449042,0.03492707
+50,0.138046186,0.001801119,0.000263284,0.020865324
+75,0.138748637,0.001916068,0.000154878,0.012238462
+100,0.137531652,0.00076343,0.000105428,0.008372388
+150,0.123599438,0.000869228,5.75E-05,0.005058796
+200,0.115105473,0.000523019,4.35E-05,0.004139678
+250,0.106417025,0.000515162,3.61E-05,0.00359066
+300,0.097454637,0.014023074,0.000598456,0.045904044
+350,0.121597801,0.010367921,0.000212949,0.014954421
+400,0.154806601,0.003312717,0.000286258,0.020789975
+500,0.223625306,0.002934331,0.000649572,0.033195827
+600,0.314380783,0.01088911,0.000977456,0.035978369
+700,0.541064595,0.009346536,0.002101608,0.046924333
+800,0.928140558,0.012311892,0.003635935,0.047599995
+900,1.259451584,0.056033599,0.005087137,0.048518607

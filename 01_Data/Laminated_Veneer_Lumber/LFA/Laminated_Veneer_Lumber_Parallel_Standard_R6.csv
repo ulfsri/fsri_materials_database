@@ -1,0 +1,59 @@
+#material,146_AWC_LVL
+#sample_name,146_AWC_LVL_Perp_R3_S2
+#identity,146_AWC_LVL_Perp_R3
+#replicate,6
+#test_datetime,2026-07-16 08:17:57
+#database,Material_database.mdb
+#layer_materials,146_AWC_LVL
+#layer_thicknesses_mm,2.373
+#orientation,Perpendicular
+#operator,Luqing
+#instrument,LFA46700B-1067-L
+#coating,Graphite
+#sample_notes,
+#match_notes,Runsheet diameter differs from MDB by >0.01 mm
+#runsheet_row,439
+#runsheet_material,146_AWC_LVL_Perp_R3
+#runsheet_sample,2
+#runsheet_operator,Luqing
+#mass_mg,173.67
+#diameter_mm,12.78
+#thickness_mm,2.373
+#density_kg_m3,570.5260475463483
+#runsheet_notes,"Test date: July 16,2026"
+#specimen_basis,single layer
+#mdb_diameter_mm,12.7
+#mdb_layer_densities_g_cm3,0.6
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman)
+#model_application,finite pulse; linear preflash baseline; face and rim losses
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2."
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.
+#sta_used,partial
+#dil_used,yes
+#sta_source,146_AWC_LVL
+#expansion_source,DIL 146_AWC_LVL: perpendicular
+#shots,60
+#shots_used,60
+#shots_review,60
+#shots_excluded,0
+#shots_rejected,0
+#shots_failed,0
+#shots_multilayer,0
+#temperature_rows,15
+##
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25.0,0.54455152923025,0.0008841555625853644,0.00044613847902653497,0.0100580473226325
+50.0,0.5832562023125001,0.003775527249074861,0.0005563326055140647,0.011610909071375
+75.0,0.55846377952175,0.004467889328759255,0.0005061937002679991,0.0110991023729
+100.0,0.5172774800797499,0.0010400563338970412,0.0003624565696563188,0.00867514993017
+150.0,0.44741235911050004,0.0019839550815991874,0.00026556899812250586,0.007357165338175001
+200.0,0.40569206341374997,0.0008343037996242236,0.00022625362453404315,0.0069588312295825
+250.0,0.36621035930125,0.0010525874070439751,0.00018936835217482756,0.0064338078837375004
+300.0,0.30972904247675,0.00267075615414525,0.00015210416680461062,0.0061109618344
+350.0,0.23420098661025002,0.012167804474201434,0.0002597914187452535,0.01344568060565
+400.0,0.1792042568615,0.0023924063527551694,0.0010135489878727846,0.063369381754825
+500.0,0.2198322939305,0.008360326329967421,0.0009755150767562458,0.0483192875003
+600.0,0.28631045962425,0.004381873661913622,0.0010492491967606778,0.039615617336675
+700.0,0.40933804866650003,0.005289474224835488,0.0011169470144973444,0.02925325593955
+800.0,0.71571327725775,0.010277019039773667,0.0017504332828285297,0.028145824655425
+900.0,0.9894918189315,0.008090273715752392,0.002514888599835611,0.028999069240175

@@ -1,0 +1,53 @@
+#material,146_AWC_LVL,,,
+#sample_name,146_AWC_LVL_Perp_R3_S1,,,
+#identity,146_AWC_LVL_Perp_R3,,,
+#replicate,5,,,
+#test_datetime,7/16/2026 8:17,,,
+#database,Material_database.mdb,,,
+#layer_materials,146_AWC_LVL,,,
+#layer_thicknesses_mm,2.334,,,
+#orientation,Perpendicular,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,Runsheet diameter differs from MDB by >0.01 mm,,,
+#runsheet_row,438,,,
+#runsheet_material,146_AWC_LVL_Perp_R3,,,
+#runsheet_sample,1,,,
+#runsheet_operator,Luqing,,,
+#mass_mg,166.22,,,
+#diameter_mm,12.75,,,
+#thickness_mm,2.334,,,
+#density_kg_m3,557.7918641,,,
+#runsheet_notes,"Test date: July 16,2026",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.7,,,
+#mdb_layer_densities_g_cm3,0.6,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,partial,,,
+#dil_used,yes,,,
+#sta_source,146_AWC_LVL,,,
+#expansion_source,DIL 146_AWC_LVL: perpendicular,,,
+#shots,60,,,
+#shots_used,51,,,
+#shots_review,51,,,
+#shots_excluded,0,,,
+#shots_rejected,9,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,15,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.503530188,0.004353751,0.000358622,0.008799855
+50,0.519411969,0.015769275,0.000380204,0.009012691
+75,0.498123473,0.003851258,0.000367457,0.009139943
+100,0.460331982,0.002707134,0.000294993,0.007931336
+150,0.402336123,0.000448467,0.000222913,0.006908242
+200,0.361612948,0.001418601,0.000191563,0.006576289
+250,0.326215458,0.000265332,0.000142531,0.005448256
+300,0.265028607,0.002724434,0.000115687,0.005366806
+350,0.155343275,0.008699791,0.000553973,0.030508594

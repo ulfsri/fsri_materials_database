@@ -1,0 +1,53 @@
+pe you had a great ,146_AWC_LVL,,,
+#sample_name,146_AWC_LVL_Perp_R2_S2,,,
+#identity,146_AWC_LVL_Perp_R2,,,
+#replicate,4,,,
+#test_datetime,7/15/2026 12:05,,,
+#database,Material_database.mdb,,,
+#layer_materials,146_AWC_LVL,,,
+#layer_thicknesses_mm,2.358,,,
+#orientation,Perpendicular,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,Sample number differs; verify runsheet identity | Runsheet diameter differs from MDB by >0.01 mm,,,
+#runsheet_row,437,,,
+#runsheet_material,146_AWC_LVL_Perp_R2,,,
+#runsheet_sample,2.2,,,
+#runsheet_operator,Luqing,,,
+#mass_mg,185.72,,,
+#diameter_mm,12.75,,,
+#thickness_mm,2.358,,,
+#density_kg_m3,616.8855868,,,
+#runsheet_notes,"Test date: July 15,2026",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.7,,,
+#mdb_layer_densities_g_cm3,0.6,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,partial,,,
+#dil_used,yes,,,
+#sta_source,146_AWC_LVL,,,
+#expansion_source,DIL 146_AWC_LVL: perpendicular,,,
+#shots,60,,,
+#shots_used,60,,,
+#shots_review,60,,,
+#shots_excluded,0,,,
+#shots_rejected,0,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,15,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.52544296,0.002758794,0.000551352,0.01277944
+50,0.551500387,0.006258362,0.00053547,0.011820791
+75,0.543543045,0.002715106,0.000463934,0.010448908
+100,0.511262883,0.000417244,0.000364494,0.008801586
+150,0.444271571,0.001355634,0.000269929,0.007504387
+200,0.401127759,0.000377459,0.000227413,0.007052025
+250,0.357048933,0.004718697,0.000166556,0.005791547
+300,0.293874833,0.00187369,0.000134058,0.005659528
+350,0.209314101,0.010124559,0.000332554,0.018791496
