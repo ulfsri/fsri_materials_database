@@ -1,0 +1,107 @@
+{
+	"material": "Laminated Veneer Lumber",
+	"alternate names": [
+		"LVL",
+		"laminated veneer beam",
+		"structural composite lumber",
+		"146_AWC_LVL",
+		"engineered lumber",
+		"engineered timber",
+		"AWC_LVL"
+	],
+	"material_dir": "Laminated_Veneer_Lumber",
+	"parent material": "",
+	"component material": [],
+	"material category": [
+		"engineered wood",
+		"structural"
+	],
+	"image file": "Laminated_Veneer_Lumber.jpg",
+	"image 600x400 file": "Laminated_Veneer_Lumber600x400.jpg",
+	"video file": "",
+	"description": "Laminated veneer lumber (LVL) is made from thin wood veneers bonded with the grain of most layers running along the length of the member. It is used for beams and headers.",
+	"short desc": "Structural lumber made from bonded layers of wood veneer.",
+	"source": "Samples cut from laminated veneer lumber identified as 2.0E 2900Fb.",
+	"density": "632 kg/m<sup>3</sup>",
+	"property scales": [
+		"milligram",
+		"bench scale"
+	],
+	"measured property": [
+	{
+		"test name": "thermal conductivity",
+		"test description": "",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Unconditioned",
+				"graph": "HFM/Laminated_Veneer_Lumber_HFM_Wet_conductivity.html",
+				"table": "HFM/Laminated_Veneer_Lumber_HFM_Wet_conductivity.html"
+			},
+			{
+				"display name": "Dried",
+				"graph": "HFM/Laminated_Veneer_Lumber_HFM_Dry_conductivity.html",
+				"table": "HFM/Laminated_Veneer_Lumber_HFM_Dry_conductivity.html"
+			}
+		]
+	},
+	{
+		"test name": "thermal diffusivity",
+		"test description": "",
+		"display name": "",
+		"graph": "LFA/Laminated_Veneer_Lumber_Thermal_Diffusivity.html",
+		"table": "LFA/Laminated_Veneer_Lumber_Thermal_Diffusivity.html"
+	},
+	{
+		"test name": "thermal expansion",
+		"test description": "",
+		"display name": "",
+		"nested tests": [
+			{
+				"display name": "Relative Length Change",
+				"graph": "DIL/Laminated_Veneer_Lumber_Relative_Length_Change.html",
+				"table": "DIL/Laminated_Veneer_Lumber_Relative_Length_Change.html"
+			}
+		]
+	},
+	{
+		"test name": "mass loss rate",
+		"test description": "Initial-mass-normalized mass loss rate [1/s] was measured in the simultaneous thermal analyzer experiments at three heating rates: 3 K/min, 10 K/min, and 30 K/min.",
+		"display name": "",
+		"nested tests": [{
+				"display name": "Simultaneous Thermal Analyzer",
+				"graph": "STA/N2/Laminated_Veneer_Lumber_STA_MLR.html"
+			}		]
+	}],
+	"derived property": [
+	{
+		"test name": "density",
+		"test description": "",
+		"display name": "",
+		"graph": "Derived/Laminated_Veneer_Lumber_Density.html"
+	},
+	{
+		"test name": "apparent specific heat capacity",
+		"test description": "",
+		"display name": "",
+		"graph": "STA/N2/Laminated_Veneer_Lumber_STA_Cp_10K_min.html"
+	},
+	{
+		"test name": "thermal conductivity",
+		"test description": "",
+		"display name": "",
+		"graph": "Derived/Laminated_Veneer_Lumber_Thermal_Conductivity.html"
+	},
+	{
+		"test name": "temperature at onset of decomposition",
+		"test description": "",
+		"display name": "",
+		"table": "STA/Laminated_Veneer_Lumber_STA_Decomposition_Onset_Temp_Table.html"
+	},
+	{
+		"test name": "emissivity",
+		"test description": "",
+		"display name": "",
+		"table": "FTIR/IS/Laminated_Veneer_Lumber_Emissivity.html",
+		"graph": "FTIR/IS/Laminated_Veneer_Lumber_Emissivity.html"
+	}]
+}

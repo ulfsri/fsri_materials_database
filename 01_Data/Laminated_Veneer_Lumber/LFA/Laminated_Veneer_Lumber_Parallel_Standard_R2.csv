@@ -1,0 +1,59 @@
+#material,146_AWC_LVL
+#sample_name,146_AWC_LVL_Perp_R1_S2
+#identity,146_AWC_LVL_Perp_R1
+#replicate,2
+#test_datetime,2026-07-14 15:24:40
+#database,Material_database.mdb
+#layer_materials,146_AWC_LVL
+#layer_thicknesses_mm,2.483
+#orientation,Perpendicular
+#operator,Luqing
+#instrument,LFA46700B-1067-L
+#coating,Graphite
+#sample_notes,
+#match_notes,Sample number differs; verify runsheet identity | Runsheet diameter differs from MDB by >0.01 mm
+#runsheet_row,435
+#runsheet_material,146_AWC_LVL_Perp_R1
+#runsheet_sample,2.2
+#runsheet_operator,Luqing
+#mass_mg,188.85
+#diameter_mm,12.76
+#thickness_mm,2.483
+#density_kg_m3,594.7699790994803
+#runsheet_notes,"Test date: July 14,2026"
+#specimen_basis,single layer
+#mdb_diameter_mm,12.7
+#mdb_layer_densities_g_cm3,0.6
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman)
+#model_application,finite pulse; linear preflash baseline; face and rim losses
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2."
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.
+#sta_used,partial
+#dil_used,yes
+#sta_source,146_AWC_LVL
+#expansion_source,DIL 146_AWC_LVL: perpendicular
+#shots,60
+#shots_used,60
+#shots_review,48
+#shots_excluded,0
+#shots_rejected,0
+#shots_failed,0
+#shots_multilayer,0
+#temperature_rows,15
+##
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25.0,0.469911961441,0.001565637774378739,0.00042164497594544755,0.011008359716325
+50.0,0.49450473433825,0.0012675683740005642,0.00034052134043150524,0.00842483942865
+75.0,0.4826214564895,0.0035542547894469,0.00027378542586739866,0.006980924839677501
+100.0,0.44825499119,0.0010474558924986697,0.00016913526306534476,0.0046901845158125
+150.0,0.391238840417,0.00038388568708432324,8.901585694882404e-05,0.002837388486225
+200.0,0.355888467281,0.0007995149950641105,7.112795224817307e-05,0.00250212982068
+250.0,0.3241351854625,0.0006084229394655395,6.036012902601618e-05,0.0023134273568
+300.0,0.27491414244949997,0.0009722876630682372,7.52979489692882e-05,0.0033652310652075
+350.0,0.20439339737,0.006752277152403298,0.00020673240838110655,0.0117557224588575
+400.0,0.16941774508375,0.005014562673030693,0.0006768380997392321,0.04361326315835
+500.0,0.228551547589,0.0037866597457114895,0.0014865027696806224,0.069026027643375
+600.0,0.288187539453,0.004240259999271666,0.0015995090193171217,0.058810199603225005
+700.0,0.40057219928974996,0.0064635151819423305,0.0018682208380500116,0.0489162538598
+800.0,0.73685006963125,0.011197627913608028,0.003024300524711207,0.046705637093175004
+900.0,1.036595367385,0.010347053680478554,0.0040192438505262185,0.0438819922871

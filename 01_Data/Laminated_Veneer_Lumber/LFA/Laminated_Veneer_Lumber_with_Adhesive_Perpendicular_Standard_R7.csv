@@ -1,0 +1,55 @@
+#material,146_AWC_LVL,,,
+#sample_name,146_AWC_LVL_Para_R1_S1,,,
+#identity,146_AWC_LVL_Para_R1,,,
+#replicate,7,,,
+#test_datetime,7/28/2026 11:38,,,
+#database,Material_database.mdb,,,
+#layer_materials,146_AWC_LVL,,,
+#layer_thicknesses_mm,2.387,,,
+#orientation,Parallel,,,
+#operator,Luqing,,,
+#instrument,LFA46700B-1067-L,,,
+#coating,Graphite,,,
+#sample_notes,,,,
+#match_notes,Runsheet diameter differs from MDB by >0.01 mm,,,
+#runsheet_row,440,,,
+#runsheet_material,146_AWC_LVL_Para_R1,,,
+#runsheet_sample,1,,,
+#runsheet_operator,Luqing,,,
+#mass_mg,256.77,,,
+#diameter_mm,12.78,,,
+#thickness_mm,2.387,,,
+#density_kg_m3,838.5718376,,,
+#runsheet_notes,"Test date: July 28,2026 | sample including the binder interface between two grain layers. Similar thickness of each layer.",,,
+#specimen_basis,single layer,,,
+#mdb_diameter_mm,12.7,,,
+#mdb_layer_densities_g_cm3,0.6,,,
+#model,fsri-map improved Cape-Lehman (Standard; cape_lehman),,,
+#model_application,finite pulse; linear preflash baseline; face and rim losses,,,
+#corrections,"STA mass affects density, not diffusivity. Applied thickness correction: alpha(T) = alpha(L0) * (L(T)/L0)^2.",,,
+#selection,Mean and sample SD (n-1) of reported ok + review shots only; review is provisional. Blank SD if n < 2.,,,
+#sta_used,partial,,,
+#dil_used,yes,,,
+#sta_source,146_AWC_LVL,,,
+#expansion_source,DIL 146_AWC_LVL: parallel,,,
+#shots,60,,,
+#shots_used,44,,,
+#shots_review,44,,,
+#shots_excluded,16,,,
+#shots_rejected,0,,,
+#shots_failed,0,,,
+#shots_multilayer,0,,,
+#temperature_rows,15,,,
+##,,,,
+Setpoint Temperature (C),Mean Diffusivity (mm2/s),Standard Deviation Diffusivity (mm2/s),Model Fit Uncertainty (mm2/s),Mean Model Fit NRMSE
+25,0.12281882,0.002145056,0.000130244,0.011858943
+50,0.118540714,0.002593963,8.32E-05,0.007731803
+75,0.122957875,0.003206033,7.17E-05,0.006243665
+100,0.123144645,0.003401926,6.90E-05,0.005913581
+150,0.110394302,0.000682143,5.54E-05,0.005503563
+200,0.098718647,0.002316351,8.59E-05,0.009241173
+250,0.094681771,0.000565062,5.45E-05,0.006189856
+300,0.08679796,0.006271262,0.000106954,0.012623933
+350,0.081033454,0.002629851,0.000114275,0.013417467
+400,0.099614367,0.000867691,7.47E-05,0.007754846
+500,0.117352686,0.006227275,0.000224111,0.015263373
